@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=38";
-import { initWorld, update, resize, ready, W } from "./world.js?v=38";
-import { startParty } from "./party.js?v=38";
-import { audio } from "./audio.js?v=38";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=39";
+import { initWorld, update, resize, ready, W } from "./world.js?v=39";
+import { startParty } from "./party.js?v=39";
+import { audio } from "./audio.js?v=39";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -236,8 +236,8 @@ document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 addEventListener("resize", () => resize(dashH()));
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { audio.engineOff(); audio.music(false); radio.hold(); const v = $("vocal"); if (!v.paused) v.pause(); }
-  else { last = performance.now(); if (voiceOn) $("vocal").play().catch(() => ($("vo-tap").hidden = false)); else radio.release(); }
+  if (document.hidden) { audio.engineOff(); audio.music(false); radio.hold(); const v = $("vocal"); if (!v.paused) v.pause(); if (voiceOn) audio.pause(); }
+  else { last = performance.now(); if (voiceOn) { audio.resume(); const v = $("vocal"); if (v.currentTime > 0 && !v.ended && v.paused) v.play().catch(() => ($("vo-tap").hidden = false)); } else radio.release(); }
 });
 
 /* ---------- radio: oghniyat kamlin f chacha dyal tomobila. Nti li katbddli, ma katbddel bo7dha.
@@ -376,25 +376,29 @@ $("st-go").onclick = () => {
 };
 
 /* ---------- voice surprise: it plays by itself, it cannot be stopped, then it leaves ---------- */
-function unlockVoice() { // a tap is needed once so the phone lets it play later on its own
-  const v = $("vocal"); if (v.dataset.ok) return; v.muted = true;
-  const p = v.play(); if (p) p.then(() => { v.pause(); v.currentTime = 0; v.muted = false; v.dataset.ok = 1; }).catch(() => { v.muted = false; });
-}
+function unlockVoice() { audio.loadVoice("vocal.m4a?v=2"); } // ghir kayt7ammel, ma kaykhdemch
 function voice() {
   g.callDone = true; voiceOn = true; show("voice"); hideRadio(); px = null; radio.hold(); audio.music(false);
   cine(true); W.cine({ a: .95, R: 10.5, y: 2.6, lx: 0, ly: 1.4, lz: -8, spin: .025 });
   $("s-voice").classList.add("on"); $("vo-tap").hidden = true; $("vo-card").classList.remove("bye");
-  fetch("vocal.m4a?v=2").then((r) => r.arrayBuffer()).then((b) => { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext; return new C(1, 1, 44100).decodeAudioData(b); }).then((buf) => { const d = buf.getChannelData(0), n = Math.ceil(buf.duration * 20), sz = Math.floor(d.length / n); peaks = []; for (let i = 0; i < n; i++) { let m = 0; for (let k = i * sz; k < (i + 1) * sz; k += 8) m = Math.max(m, Math.abs(d[k])); peaks.push(m); } }).catch(() => {});
-  const v = $("vocal"), c = $("wave").getContext("2d"); let wv;
+  const c = $("wave").getContext("2d"), v = $("vocal"); let wv, done = false, useEl = false;
+  const mkPeaks = (buf) => { const d = buf.getChannelData(0), n = Math.ceil(buf.duration * 20), sz = Math.floor(d.length / n); peaks = []; for (let i = 0; i < n; i++) { let m = 0; for (let k = i * sz; k < (i + 1) * sz; k += 8) m = Math.max(m, Math.abs(d[k])); peaks.push(m); } };
   const end = () => {
-    v.onended = null; voiceOn = false; cancelAnimationFrame(wv); $("vo-card").classList.add("bye");
+    if (done) return; done = true; voiceOn = false; v.onended = null; cancelAnimationFrame(wv); $("vo-card").classList.add("bye");
     setTimeout(() => { $("s-voice").classList.remove("on"); cine(false); W.cine(null); show("drive"); radio.release(); }, 1400);
   };
-  const go = () => { $("vo-tap").hidden = true; v.muted = false; v.currentTime = 0; v.play().then(() => buzz([20, 40, 20])).catch(() => ($("vo-tap").hidden = false)); };
-  v.onended = end; v.onerror = () => setTimeout(end, 1500);
-  $("vo-tap").onclick = go; audio.ring(); setTimeout(go, 1300);
+  const viaElement = () => { useEl = true; v.onended = end; v.onerror = () => setTimeout(end, 1500); v.currentTime = 0; v.play().then(() => buzz([20, 40, 20])).catch(() => ($("vo-tap").hidden = false)); };
+  const go = async () => {
+    $("vo-tap").hidden = true;
+    const buf = await audio.loadVoice("vocal.m4a?v=2");
+    if (buf) { mkPeaks(buf); if (audio.playVoice(end)) { buzz([20, 40, 20]); return; } }
+    viaElement();
+  };
+  $("vo-tap").onclick = () => { $("vo-tap").hidden = true; if (useEl) v.play().catch(() => {}); else viaElement(); };
+  audio.ring(); setTimeout(go, 1300);
   (function draw() {
-    wv = requestAnimationFrame(draw); const t = v.currentTime, d = v.duration || 50; $("call-time").textContent = `${Math.floor(t / 60)}:${String(Math.floor(t) % 60).padStart(2, "0")}`; $("vo-bar").style.width = (t / d * 100) + "%";
+    wv = requestAnimationFrame(draw); const t = useEl ? v.currentTime : audio.voiceTime, d = useEl ? (v.duration || 50) : audio.voiceDur;
+    $("call-time").textContent = `${Math.floor(t / 60)}:${String(Math.floor(t) % 60).padStart(2, "0")}`; $("vo-bar").style.width = Math.min(100, t / d * 100) + "%";
     c.clearRect(0, 0, 600, 120);
     for (let i = 0; i < 48; i++) { const k = t * 20 + i - 24, a = peaks ? (peaks[Math.floor(k)] || 0) : Math.abs(Math.sin(k * .7) * Math.sin(k * .23)) * .5, h = 4 + Math.min(1, a * 1.6) * 100; c.fillStyle = i < 24 ? "#ffcfd9" : "#ffffff55"; c.beginPath(); c.roundRect ? c.roundRect(i * 12.5 + 2, 60 - h / 2, 7, h, 3.5) : c.rect(i * 12.5 + 2, 60 - h / 2, 7, h); c.fill(); }
   })();

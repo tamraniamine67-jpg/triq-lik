@@ -52,7 +52,16 @@ function schedule() {
   }
 }
 
+let voiceBuf = null, voiceSrc = null, voiceT0 = 0;
 export const audio = {
+  // lvocal: kaytsjjel f lmemoire bla ma ykhdem, w ykhdem ghir mli nbghiwh (machi f lbdya)
+  async loadVoice(url) { if (voiceBuf || !ac) return voiceBuf; try { const b = await (await fetch(url)).arrayBuffer(); voiceBuf = await new Promise((ok, no) => { const p = ac.decodeAudioData(b, ok, no); if (p && p.then) p.then(ok, no); }); } catch (e) { voiceBuf = null; } return voiceBuf; },
+  playVoice(onEnd) { if (!ac || !voiceBuf) return false; if (ac.state !== "running") ac.resume(); voiceSrc = ac.createBufferSource(); voiceSrc.buffer = voiceBuf; voiceSrc.connect(master); voiceSrc.onended = () => { voiceSrc = null; onEnd && onEnd(); }; voiceT0 = ac.currentTime + .05; voiceSrc.start(voiceT0); return true; },
+  get voiceTime() { return voiceSrc && ac ? Math.max(0, ac.currentTime - voiceT0) : 0; },
+  get voiceDur() { return voiceBuf ? voiceBuf.duration : 50; },
+  get voiceBuffer() { return voiceBuf; },
+  pause() { if (ac && ac.state === "running") ac.suspend(); },
+  resume() { if (ac && ac.state === "suspended") ac.resume(); },
   start() {
     if (ac) { ac.resume(); return; }
     const C = window.AudioContext || window.webkitAudioContext;
