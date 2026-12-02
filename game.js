@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=40";
-import { initWorld, update, resize, ready, W } from "./world.js?v=40";
-import { startParty } from "./party.js?v=40";
-import { audio } from "./audio.js?v=40";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=41";
+import { initWorld, update, resize, ready, W } from "./world.js?v=41";
+import { startParty } from "./party.js?v=41";
+import { audio } from "./audio.js?v=41";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -91,7 +91,7 @@ function intro() {
 }
 
 function garage() {
-  show("garage"); audio.engine(0);
+  show("garage"); audio.engineOff();
   const sw = $("swatches"); sw.innerHTML = "";
   COLORS.forEach((c) => {
     const b = document.createElement("button"); b.setAttribute("aria-label", c.n); b.style.background = "#" + c.c.toString(16).padStart(6, "0");
