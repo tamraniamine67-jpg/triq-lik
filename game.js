@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=33";
-import { initWorld, update, resize, ready, W } from "./world.js?v=33";
-import { startParty } from "./party.js?v=33";
-import { audio } from "./audio.js?v=33";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=35";
+import { initWorld, update, resize, ready, W } from "./world.js?v=35";
+import { startParty } from "./party.js?v=35";
+import { audio } from "./audio.js?v=35";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -212,7 +212,7 @@ function drive(dt, S) {
   for (const it of W.items) {
     const z = it.o.position.z; if (z < -5 || z > 4 || it.hit) continue;
     const dx = Math.abs(it.o.position.x - g.x);
-    if (it.kind === "heart" && dx < 1.6 && z > -2.8) { it.hit = true; W.remove(it); g.gold++; g.streak++; audio.coin(g.streak); buzz(6); setGold(); if (g.turboT <= 0 && g.charge < 1) { g.charge = Math.min(1, g.charge + 1 / 14); setCharge(); if (g.charge >= 1) pop("Turbo wajed, brki 3la M"); } }
+    if (it.kind === "heart" && dx < 1.6 && z > -2.8) { it.hit = true; W.remove(it); g.gold++; g.streak++; audio.coin(g.streak); buzz(6); setGold(); if (g.turboT <= 0 && g.charge < 1) { g.charge = Math.min(1, g.charge + 1 / 14); setCharge(); if (g.charge >= 1) pop("Turbo wajed, brki 3la S"); } }
     else if (it.kind === "gift" && dx < 1.9 && z > -2.8) { it.hit = true; W.remove(it); g.gold += 5; audio.ring(); buzz([10, 30, 10]); setGold(); pop(it.data[0] + " " + it.data[1] + " +5", 4200); }
     else if (it.kind === "traffic" && dx < 2 && Math.abs(z) < 4.1 && S === "drive") { it.hit = true; g.streak = 0; g.speed *= .35; g.turboT = 0; setCharge(); W.shake(); audio.thud(); buzz([60, 30, 40]); g.tx += (g.x >= it.o.position.x ? 1 : -1) * 2.8; pop(BUMPS[(Math.random() * BUMPS.length) | 0], 3200); }
   }

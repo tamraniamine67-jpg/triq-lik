@@ -59,7 +59,7 @@ export const audio = {
     if (!C) return;
     ac = new C();
     master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
-    musicBus = ac.createGain(); musicBus.gain.value = .8;
+    musicBus = ac.createGain(); musicBus.gain.value = 0;
     const dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain();
     dl.delayTime.value = .33; fb.gain.value = .34; wet.gain.value = .28;
     musicBus.connect(master); musicBus.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(master);
@@ -70,7 +70,7 @@ export const audio = {
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     const ns = ac.createBufferSource(), nf = ac.createBiquadFilter(); wind = ac.createGain(); wind.gain.value = 0;
     ns.buffer = nb; ns.loop = true; nf.type = "bandpass"; nf.frequency.value = 500; nf.Q.value = .4; ns.connect(nf).connect(wind).connect(master); ns.start();
-    timer = setInterval(schedule, 90);
+    // timer = setInterval(schedule, 90); // bla mousi9a mkhlou9a
   },
   region(i) { region = i; step = 0; },
   engine(v, turbo) {
@@ -82,7 +82,7 @@ export const audio = {
     wind.gain.setTargetAtTime(k * .022, t, .2);
   },
   engineOff() { if (ac) { engGain.gain.setTargetAtTime(0, ac.currentTime, .3); wind.gain.setTargetAtTime(0, ac.currentTime, .3); } },
-  music(on) { if (ac) musicBus.gain.setTargetAtTime(on ? .8 : 0, ac.currentTime, .4); },
+  music() { /* mousi9a dyal l3ba m7bousa: soot ghir mn l'oghniyat */ },
   coin(i = 0) { if (!ac) return; const f = 880 * 2 ** ([0, 2, 4, 7, 9][i % 5] / 12), t = ac.currentTime; [f, f * 1.5].forEach((x, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = x; g.gain.setValueAtTime(.09, t + k * .05); g.gain.exponentialRampToValueAtTime(.001, t + k * .05 + .35); o.connect(g).connect(master); o.start(t + k * .05); o.stop(t + k * .05 + .4); }); },
   thud() { if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(35, t + .25); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(master); o.start(t); o.stop(t + .32); },
   boom() { if (!ac) return; const t = ac.currentTime, b = ac.createBuffer(1, ac.sampleRate * .9 | 0, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * 6); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = "lowpass"; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(120, t + .6); g.gain.value = .22; s.buffer = b; s.connect(f).connect(g).connect(master); s.start(t); },
