@@ -432,3 +432,24 @@ body[data-screen=drive]:not(.mini) .rbtn span::after{content:" · nzzel"}
 
 .side .song b{font-size:1.2rem}
 .screen .art small{font-size:1.15rem;font-weight:600;color:#fff;text-align:center;padding:0 10px}
+
+/* ===== compact dashboard: small screen with our picture ===== */
+.dash{height:calc(150px + var(--sb))!important;padding:8px 12px var(--sb)}
+.dash-in{height:128px!important;margin-top:6px;gap:12px;animation:none!important}
+.screen{flex:0 0 128px!important;width:128px;height:128px!important;border-radius:20px;position:relative!important;left:auto!important;top:auto!important}
+.us-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 36%;transform:scale(1.55);transform-origin:52% 34%;pointer-events:none;z-index:2}
+.screen .art{display:none!important}
+.screen .tap-music{z-index:3;font-size:.72rem;padding:.3em .4em;bottom:6px;left:6px;right:6px}
+.rbtn{display:none!important}
+.side{display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;gap:6px 8px;align-content:space-between;min-width:0}
+.side .song{grid-column:1/3}
+.side .song b{font-size:1.05rem}.side .song span{font-size:.78rem}
+.side .ctl{grid-column:1/3;display:flex!important;justify-content:flex-start;gap:10px}
+.side .ctl button:not(.play){width:34px;height:34px;font-size:.8rem}.side .play{width:38px;height:38px;font-size:.9rem}
+.side .meters{grid-column:1;display:flex!important;gap:12px;justify-content:flex-start;align-items:baseline}
+.side .meters .cluster{width:auto;height:auto;background:none;margin:0}.side .meters .cluster>div{width:auto;height:auto;background:none;box-shadow:none;flex-direction:row;gap:3px;align-items:baseline}
+.side .meters .cluster b{font-size:1.15rem}.side .meters .cluster small{font-size:.7rem}
+.side .meters .gold{display:flex;gap:3px;align-items:baseline}.side .meters .gold b{display:inline;font-size:1.15rem}.side .meters .gold small{font-size:.7rem}
+.side .turbo{grid-column:2;grid-row:3;height:34px!important;padding:0 12px;border-radius:12px!important;flex:none!important;width:auto}
+.side .turbo .ic{font-size:.95rem}
+body.mini .side{flex-direction:unset}

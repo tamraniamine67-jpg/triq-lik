@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=37";
-import { initWorld, update, resize, ready, W } from "./world.js?v=37";
-import { startParty } from "./party.js?v=37";
-import { audio } from "./audio.js?v=37";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=38";
+import { initWorld, update, resize, ready, W } from "./world.js?v=38";
+import { startParty } from "./party.js?v=38";
+import { audio } from "./audio.js?v=38";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -245,8 +245,8 @@ document.addEventListener("visibilitychange", () => {
 const MUSIC = ["drive", "voice", "photo", "stop", "party", "final", "permis", "letter"];
 const MINI = ["drive", "voice", "photo"];
 let radioUp = false;
-const isMini = () => MINI.includes(g.screen) && !(radioUp && (g.screen === "drive" || g.screen === "photo"));
-const dashH = () => (!MUSIC.includes(g.screen) ? 0 : isMini() ? 100 : 232);
+const isMini = () => false; // tableau wa7ed sghir, dima nafs l9yas
+const dashH = () => (!MUSIC.includes(g.screen) ? 0 : 150);
 function setUp(on) { radioUp = on; document.body.classList.toggle("mini", isMini()); $("r-btn").setAttribute("aria-expanded", on); if (W.cam) resize(dashH()); document.documentElement.style.setProperty("--dh", dashH() + "px"); }
 
 /* ---------- radio: bla YouTube ----------
