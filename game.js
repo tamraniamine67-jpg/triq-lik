@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=35";
-import { initWorld, update, resize, ready, W } from "./world.js?v=35";
-import { startParty } from "./party.js?v=35";
-import { audio } from "./audio.js?v=35";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=36";
+import { initWorld, update, resize, ready, W } from "./world.js?v=36";
+import { startParty } from "./party.js?v=36";
+import { audio } from "./audio.js?v=36";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12

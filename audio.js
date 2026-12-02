@@ -83,9 +83,9 @@ export const audio = {
   },
   engineOff() { if (ac) { engGain.gain.setTargetAtTime(0, ac.currentTime, .3); wind.gain.setTargetAtTime(0, ac.currentTime, .3); } },
   music() { /* mousi9a dyal l3ba m7bousa: soot ghir mn l'oghniyat */ },
-  coin(i = 0) { if (!ac) return; const f = 880 * 2 ** ([0, 2, 4, 7, 9][i % 5] / 12), t = ac.currentTime; [f, f * 1.5].forEach((x, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = x; g.gain.setValueAtTime(.09, t + k * .05); g.gain.exponentialRampToValueAtTime(.001, t + k * .05 + .35); o.connect(g).connect(master); o.start(t + k * .05); o.stop(t + k * .05 + .4); }); },
+  coin() { /* bla tntn */ },
   thud() { if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(35, t + .25); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(master); o.start(t); o.stop(t + .32); },
   boom() { if (!ac) return; const t = ac.currentTime, b = ac.createBuffer(1, ac.sampleRate * .9 | 0, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * 6); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = "lowpass"; f.frequency.setValueAtTime(1400, t); f.frequency.exponentialRampToValueAtTime(120, t + .6); g.gain.value = .22; s.buffer = b; s.connect(f).connect(g).connect(master); s.start(t); },
-  ring() { if (!ac) return; const t = ac.currentTime; [0, .18, .36].forEach((d, i) => note([659.3, 830.6, 987.8][i], t + d, .4, .996)); },
+  ring() { /* bla tntn */ },
   rev() { if (!ac) return; const t = ac.currentTime; engGain.gain.cancelScheduledValues(t); engGain.gain.setTargetAtTime(.09, t, .05); o1.frequency.setTargetAtTime(150, t, .12); o2.frequency.setTargetAtTime(75, t, .12); engFilter.frequency.setTargetAtTime(900, t, .1); o1.frequency.setTargetAtTime(46, t + .6, .25); o2.frequency.setTargetAtTime(23, t + .6, .25); engFilter.frequency.setTargetAtTime(220, t + .6, .25); engGain.gain.setTargetAtTime(.025, t + .6, .3); },
 };
