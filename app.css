@@ -415,3 +415,14 @@ body[data-screen=drive]:not(.mini) .rbtn span::after{content:" · nzzel"}
 .rp-pics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.rp-pics:empty{display:none}
 .rp-pic{position:relative;width:78px;height:78px;border-radius:12px;background:#eee center/cover;box-shadow:0 4px 10px #5c0d1e44}
 .rp-pic button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:.8rem}
+
+/* songs from her phone */
+.screen .art{display:flex!important}
+.songs-btn{display:block;margin:6px auto 0;color:var(--cream)}
+.songs{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;background:rgba(30,6,14,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.songs-in{position:relative;width:100%;max-width:420px;background:linear-gradient(180deg,#fffaf3,#fbeee0);color:var(--ink);border-radius:26px;padding:26px 20px 20px;box-shadow:0 30px 70px #000a;text-align:center}
+.songs-in h2{font-size:2.6rem;color:var(--red);line-height:1.1}.songs-in>p{margin:6px 0 14px;font-size:1rem}
+.songs-in .x{top:10px;right:10px;background:var(--blush)}
+.song-row{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;text-align:left;padding:12px 16px;margin-top:8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #ecc3c8;cursor:pointer}
+.song-row b{font-weight:600}.song-row small{grid-row:2;color:#7c4a52}.song-row em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:600;color:#a08070}
+.song-row.ok{box-shadow:inset 0 0 0 2px #2a9d62}.song-row.ok em{color:#2a9d62}

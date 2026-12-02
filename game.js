@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=30";
-import { initWorld, update, resize, ready, W } from "./world.js?v=30";
-import { startParty } from "./party.js?v=30";
-import { audio } from "./audio.js?v=30";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=32";
+import { initWorld, update, resize, ready, W } from "./world.js?v=32";
+import { startParty } from "./party.js?v=32";
+import { audio } from "./audio.js?v=32";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -19,7 +19,6 @@ let model = store.model || "m4", color = store.color ?? COLORS[0].c;
 function show(id) {
   g.screen = id; document.body.dataset.screen = id;
   document.querySelectorAll(".scr").forEach((s) => s.classList.toggle("on", s.id === "s-" + id));
-  if (id !== "drive") radioUp = false;
   document.body.classList.toggle("mini", isMini());
   if (W.cam) resize(dashH()); document.documentElement.style.setProperty("--dh", dashH() + "px");
 }
@@ -249,55 +248,76 @@ let radioUp = false;
 const isMini = () => MINI.includes(g.screen) && !(radioUp && g.screen === "drive");
 const dashH = () => (!MUSIC.includes(g.screen) ? 0 : isMini() ? 100 : 232);
 function setUp(on) { radioUp = on; document.body.classList.toggle("mini", isMini()); $("r-btn").setAttribute("aria-expanded", on); if (W.cam) resize(dashH()); document.documentElement.style.setProperty("--dh", dashH() + "px"); }
+
+/* ---------- radio: bla YouTube ----------
+   Kol oghniya katkhdem kamla mn A 7ta Z ila Samia zadat l fichier dyalha mn tilifoun (kayb9a ghir 3endha).
+   Ila ma zadatoch, kaykhdem l'extrait rasmi dyal Apple Music (30 tanya, kay3awed). */
+const files = (() => {
+  const open = () => new Promise((ok, no) => { const r = indexedDB.open("triq-lik", 1); r.onupgradeneeded = () => r.result.createObjectStore("songs"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const run = async (mode, f) => { const db = await open(); return new Promise((ok, no) => { const q = f(db.transaction("songs", mode).objectStore("songs")); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }); };
+  return { get: (k) => run("readonly", (s) => s.get(k)), set: (k, v) => run("readwrite", (s) => s.put(v, k)) };
+})();
 const radio = (() => {
-  const a = $("song");
-  let i = store.song || 0, want = false, held = false, started = false, yt = null, ytOn = false, mode = "yt", loading = false, fixed = {};
-  const playing = () => (mode === "yt" ? ytOn : !a.paused);
+  const a = $("song"), own = {}, key = (k) => "song-" + RADIO[k].id;
+  let i = store.song || 0, want = false, held = false, started = false, adele = 0, fixed = {};
+  if (i >= RADIO.length) i = 0;
+  const full = () => !!own[i];
   const ui = () => {
-    const on = playing(), s = RADIO[i]; $("r-t").textContent = s.t; $("r-a").textContent = s.a; $("r-play").textContent = on ? "❚❚" : "►"; $("r-play").setAttribute("aria-label", on ? "W9ef" : "Khddem");
-    $("screen").classList.toggle("preview", mode !== "yt"); $("screen").classList.toggle("idle", mode === "yt" && !on); $("art-t").textContent = "♪ " + s.t; $("tap-music").hidden = on || !started || held; $("vinyl").classList.toggle("on", on);
-    audio.music(!on && !voiceOn);
+    const on = !a.paused, s = RADIO[i]; $("r-t").textContent = s.t; $("r-a").textContent = s.a + (full() ? "" : " · 30 s");
+    $("r-play").textContent = on ? "❚❚" : "►"; $("r-play").setAttribute("aria-label", on ? "W9ef" : "Khddem"); $("vinyl").classList.toggle("on", on); $("art-t").textContent = "♪ " + s.t;
+    audio.music(!on && !voiceOn); songsUI();
   };
-  const play = () => { want = true; if (held) return; if (mode === "yt") { if (yt && yt.playVideo) yt.playVideo(); } else a.play().catch(ui); };
-  const pause = () => { if (mode === "yt") { if (yt && yt.pauseVideo) yt.pauseVideo(); } else a.pause(); };
-  const load = (k) => {
+  const play = () => { want = true; if (!held) a.play().catch(ui); };
+  const load = (k, say = true) => {
     i = (k + RADIO.length) % RADIO.length; store.song = i; save();
-    if (mode === "yt") { if (yt && yt.loadVideoById) { yt.loadVideoById(RADIO[i].yt); if (held) setTimeout(() => yt.pauseVideo(), 300); } }
-    else { a.src = RADIO[i].src; a.loop = true; }
-    play(); ui(); if (started && g.screen === "drive") pop("♪ " + RADIO[i].t + " · " + RADIO[i].a, 2600);
+    a.src = own[i] || RADIO[i].src; a.loop = !own[i]; a.currentTime = 0; play(); ui();
+    if (say && started && g.screen === "drive") pop("♪ " + RADIO[i].t + " · " + RADIO[i].a, 2600);
   };
-  const fallback = () => { if (mode !== "yt") return; mode = "pv"; ytOn = false; if (started) load(i); };
-  function bootYT() {
-    if (yt || loading) return; loading = true;
-    const to = setTimeout(() => { if (!yt) fallback(); }, 10000);
-    window.onYouTubeIframeAPIReady = () => {
-      clearTimeout(to);
-      yt = new YT.Player("yt", { videoId: RADIO[i].yt, playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1 }, events: {
-        onReady: () => { if (want && !held) play(); },
-        onStateChange: (e) => { ytOn = e.data === 1 || e.data === 3; if (e.data === 1 && !want) want = true; if (e.data === 2 && !held) want = false; if (e.data === 0) { e.target.seekTo(0); e.target.playVideo(); } ui(); },
-        onError: () => { pop("Had l'oghniya ma bghatch t7el hna"); fallback(); },
-      } });
-    };
-    const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.onerror = () => { clearTimeout(to); fallback(); }; document.head.appendChild(sc);
-  }
   a.onplay = a.onpause = a.onplaying = ui;
+  a.onended = () => { // oghniya kamla salat: Adele kat3awed mra, mn b3d l'oghniyat mn lowla; sinon l'oghniya jaya
+    if (adele) { adele--; if (adele > 0) { a.currentTime = 0; play(); return; } load(0); return; }
+    load(i + 1);
+  };
   a.onerror = async () => { // l lien dyal l'extrait tbddel? nsowlo Apple 3la jdid, mra wa7da
-    const s = RADIO[i]; if (mode === "yt" || !started) return;
-    if (!fixed[i]) { fixed[i] = 1; try { const r = await (await fetch(`https://itunes.apple.com/lookup?id=${s.id}&country=${s.c}`)).json(), u = r.results && r.results[0] && r.results[0].previewUrl; if (u && u !== s.src) { s.src = u; load(i); return; } } catch (e) {} }
+    const s = RADIO[i]; if (own[i] || !started) return;
+    if (!fixed[i]) { fixed[i] = 1; try { const r = await (await fetch(`https://itunes.apple.com/lookup?id=${s.id}&country=${s.c}`)).json(), u = r.results && r.results[0] && r.results[0].previewUrl; if (u && u !== s.src) { s.src = u; load(i, false); return; } } catch (e) {} }
     want = false; ui();
   };
-  $("r-play").onclick = () => { if (playing()) { want = false; pause(); } else play(); ui(); };
-  $("r-next").onclick = () => load(i + 1); $("r-prev").onclick = () => load(i - 1);
-  ui(); bootYT();
+  $("r-play").onclick = () => { if (!a.paused) { want = false; a.pause(); } else { if (!a.getAttribute("src")) load(i, false); else play(); } ui(); };
+  $("r-next").onclick = () => { adele = 0; load(i + 1); }; $("r-prev").onclick = () => { adele = 0; load(i - 1); };
+  // ---- l'oghniyat kamlin mn tilifoun ----
+  function songsUI() {
+    const box = $("songs-list"); if (!box || !box.childElementCount) return;
+    RADIO.forEach((s, k) => { const row = box.children[k]; row.classList.toggle("ok", !!own[k]); row.querySelector("em").textContent = own[k] ? "✓ kamla" : "30 s"; });
+    const n = RADIO.filter((_, k) => own[k]).length; $("songs-btn").querySelector("span").textContent = n ? `L'oghniyat (${n}/${RADIO.length} kamlin)` : "Zidi l'oghniyat kamlin";
+  }
+  RADIO.forEach((s, k) => {
+    const row = document.createElement("label"); row.className = "song-row";
+    row.innerHTML = `<b></b><small></small><em></em><input type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg" hidden>`;
+    row.querySelector("b").textContent = s.t; row.querySelector("small").textContent = s.a;
+    row.querySelector("input").onchange = async (e) => {
+      const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+      if (own[k]) URL.revokeObjectURL(own[k]); own[k] = URL.createObjectURL(f); files.set(key(k), f).catch(() => {});
+      if (k === i && started) load(i, false); ui(); buzz(15);
+    };
+    $("songs-list").appendChild(row);
+  });
+  $("songs-btn").onclick = () => { $("songs").hidden = false; songsUI(); };
+  $("songs-x").onclick = () => ($("songs").hidden = true);
+  RADIO.forEach((s, k) => files.get(key(k)).then((f) => { if (f) { own[k] = URL.createObjectURL(f); songsUI(); if (k === i && started && a.paused) a.src = own[k]; } }).catch(() => {}));
+  ui();
   return {
     start() { started = true; ui(); },
-    cue(k) { started = true; held = false; load(k ?? i); },
-    hold() { held = true; pause(); ui(); },
+    cue(k) { started = true; held = false; adele = 0; load(k ?? i); },
+    ensure() { started = true; held = false; if (a.paused) { if (!a.getAttribute("src")) load(i, false); else play(); } },
+    letter() { started = true; held = false; adele = 2; load(3, false); }, // bra lkher: kolchi kayw9ef w katkhdem Lovesong dyal Adele, mertin
+    hold() { held = true; a.pause(); ui(); },
     release() { held = false; if (want && started) play(); ui(); },
+    get on() { return !a.paused; },
   };
 })();
 function setRadio() {}
-$("r-btn").onclick = () => { if (radioUp) { radio.hold(); setUp(false); } else { setUp(true); radio.cue(); } };
+$("r-btn").onclick = () => { setUp(!radioUp); if (radioUp && !radio.on) radio.ensure(); };
 const hideRadio = () => {};
 
 /* ---------- photo moment ---------- */
@@ -325,7 +345,7 @@ function openStop() {
 }
 $("st-go").onclick = () => {
   g.streak = 0;
-  W.cine(null); radio.hold(); radioUp = false;
+  W.cine(null);
   if (g.region < 3) { show("drive"); startRegion(g.region + 1); }
   else { show("drive"); g.outro = .01; g.boom = 0; g.ev = []; setRadio(false); }
 };
@@ -358,7 +378,7 @@ function voice() {
 /* ---------- celebration: 24 months, 24 fireworks ---------- */
 let pty = null;
 function party() {
-  show("party"); setRadio(false); audio.engineOff(); audio.region(3); radio.cue(0); store.region = 0; save();
+  show("party"); setRadio(false); audio.engineOff(); audio.region(3); radio.ensure(); store.region = 0; save();
   $("pt-hint").textContent = PARTY.hint; $("pt-title").textContent = PARTY.title; $("pt-sub").textContent = PARTY.sub;
   if (pty) pty.stop();
   pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), onEnd: () => $("pt-go").click() });
@@ -383,7 +403,7 @@ function final() {
   const N = 900, P = [];
   for (let i = 0; i < N; i++) { const [tx, ty] = pts[Math.floor(i / N * pts.length)] || [cx, cy]; P.push({ x: Math.random() * w, y: -Math.random() * h * .9, vy: 60 + Math.random() * 120, tx, ty, s: 3 + Math.random() * 7, d: Math.random() * .9, a: Math.random() * 6 }); }
   const heart = (x, y, s) => { c.beginPath(); c.moveTo(x, y + s * .9); c.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .8, y - s, x, y - s * .25); c.bezierCurveTo(x + s * .8, y - s, x + s * 1.5, y - s * .1, x, y + s * .9); c.fill(); };
-  let phase = 0, t0 = 0, lastT = performance.now(), shineT = 0;
+  let phase = 0, t0 = 0, lastT = performance.now(), shineT = 0; let velvet = null;
   const GC = ["#fff0c2", "#f2cf7c", "#e3b55c", "#c8923e"];
   cancelAnimationFrame(goldRAF);
   (function fr(t) {
@@ -397,14 +417,42 @@ function final() {
     c.globalAlpha = 1;
     if (phase === 1 && e > 3.2) { phase = 2; shineT = t; audio.ring(); buzz([40, 60, 120]); $("fin-2").hidden = false; }
     if (phase === 2) {
-      const a = Math.min(1, (t - shineT) / 900); c.globalAlpha = a;
-      const gl = c.createRadialGradient(cx, cy, 10, cx, cy, w * .6); gl.addColorStop(0, "rgba(255,200,110,.35)"); gl.addColorStop(1, "rgba(255,200,110,0)"); c.fillStyle = gl; c.fillRect(0, 0, w, h);
-      ch.forEach((f) => { for (let i = 0; i <= 60; i++) { const [x, y] = f(i / 60); c.lineWidth = 1.6; c.strokeStyle = GC[i & 3]; c.beginPath(); c.ellipse(x, y, 4.2, 2.6, i % 2 ? 1 : .2, 0, 7); c.stroke(); } });
-      const s = ((t - shineT) / 2600) % 1.6, gr = c.createLinearGradient(cx - tw * .6, cy - fs * .4, cx + tw * .6, cy + fs * .4), st = (p, col) => p >= 0 && p <= 1 && gr.addColorStop(p, col);
-      st(0, "#c8923e"); [[-.12, "#e3b55c"], [0, "#fffbe8"], [.12, "#e3b55c"]].forEach(([q, col]) => st(s + q, col)); st(1, "#b87f2e");
-      c.font = `${fs}px Parisienne, cursive`; c.textAlign = "center"; c.textBaseline = "middle"; c.shadowColor = "#000a"; c.shadowBlur = 18; c.shadowOffsetY = 8; c.lineWidth = 3; c.lineJoin = "round"; c.strokeStyle = "#9a6a22"; c.strokeText("Samia", cx, cy); c.shadowColor = "transparent"; c.fillStyle = gr; c.fillText("Samia", cx, cy); c.lineWidth = 1.4; c.strokeStyle = gr; c.strokeText("Samia", cx, cy);
-      const hx = cx, hy = cy + fs * .62, b = 1 + Math.sin(t / 300) * .06; c.strokeStyle = "#e3b55c"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(cx, cy + fs * .26); c.lineTo(hx, hy - 12); c.stroke(); c.fillStyle = "#c8102e"; heart(hx, hy, 15 * b); c.fillStyle = "#ffffff77"; heart(hx - 5, hy - 5, 4);
-      for (let i = 0; i < 6; i++) { const tw2 = (t / 700 + i * 1.7) % 3; if (tw2 < 1) { const q = Math.sin(tw2 * Math.PI) * 9, x = cx + Math.sin(i * 4.1) * tw * .5, y = cy + Math.cos(i * 2.7) * fs * .25; c.fillStyle = "#fffbe8"; c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? q * .18 : q, an = k * Math.PI / 4; c.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); } c.fill(); } }
+      const a = Math.min(1, (t - shineT) / 1100); c.globalAlpha = a;
+      // velvet of a jewellery box
+      if (!velvet) { velvet = document.createElement("canvas"); velvet.width = w; velvet.height = h; const v = velvet.getContext("2d"), vg = v.createRadialGradient(cx, cy, 10, cx, cy, Math.max(w, h) * .75); vg.addColorStop(0, "#7a1730"); vg.addColorStop(.55, "#4a0c1d"); vg.addColorStop(1, "#22060e"); v.fillStyle = vg; v.fillRect(0, 0, w, h); for (let k = 0; k < w * h / 70; k++) { v.fillStyle = Math.random() < .5 ? "rgba(255,190,210,.035)" : "rgba(0,0,0,.06)"; v.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); } }
+      c.drawImage(velvet, 0, 0, w, h);
+      const spot = c.createRadialGradient(cx, cy, 0, cx, cy, w * .55); spot.addColorStop(0, "rgba(255,214,160,.22)"); spot.addColorStop(1, "rgba(255,214,160,0)"); c.fillStyle = spot; c.fillRect(0, 0, w, h);
+      // chain: real links, each one lit from the top-left, with a soft shadow on the velvet
+      const link = (x, y, ang, flat, k) => {
+        c.save(); c.translate(x, y); c.rotate(ang);
+        if (flat) { const lg = c.createLinearGradient(-6, -4, 6, 4); lg.addColorStop(0, "#fff3c8"); lg.addColorStop(.45, "#e4b45c"); lg.addColorStop(1, "#8a5a1c"); c.strokeStyle = lg; c.lineWidth = 2.4; c.beginPath(); c.ellipse(0, 0, 6.2, 3.6, 0, 0, 7); c.stroke(); }
+        else { c.fillStyle = k % 4 ? "#c8923e" : "#f6d78e"; c.beginPath(); c.roundRect ? c.roundRect(-6.2, -1.3, 12.4, 2.6, 1.3) : c.rect(-6.2, -1.3, 12.4, 2.6); c.fill(); }
+        c.restore();
+      };
+      ch.forEach((f) => {
+        const pts = []; for (let u = 0; u <= 1.0001; u += 1 / 70) pts.push(f(u));
+        c.save(); c.globalAlpha = a * .5; c.strokeStyle = "rgba(0,0,0,.55)"; c.lineWidth = 4; c.filter = "blur(3px)"; c.beginPath(); pts.forEach(([x, y], k) => (k ? c.lineTo(x + 3, y + 6) : c.moveTo(x + 3, y + 6))); c.stroke(); c.restore(); c.globalAlpha = a;
+        for (let k = 0; k < pts.length - 1; k++) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1]; link((x0 + x1) / 2, (y0 + y1) / 2, Math.atan2(y1 - y0, x1 - x0), k % 2 === 0, k); }
+      });
+      // nameplate: thick gold, with an edge, a soft shadow and a moving shine
+      c.font = `${fs}px Parisienne, cursive`; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round";
+      c.save(); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 22; c.shadowOffsetY = 14; c.fillStyle = "#6b4212"; c.fillText("Samia", cx, cy + 6); c.restore();
+      for (let k = 6; k >= 1; k--) { c.fillStyle = k > 3 ? "#7a4a14" : "#9a6522"; c.fillText("Samia", cx, cy + k); c.lineWidth = 3; c.strokeStyle = c.fillStyle; c.strokeText("Samia", cx, cy + k); }
+      const face = c.createLinearGradient(0, cy - fs * .45, 0, cy + fs * .4); face.addColorStop(0, "#fff6d2"); face.addColorStop(.35, "#f0c66e"); face.addColorStop(.62, "#d39a42"); face.addColorStop(1, "#a8702a");
+      c.lineWidth = 3; c.strokeStyle = face; c.strokeText("Samia", cx, cy); c.fillStyle = face; c.fillText("Samia", cx, cy);
+      const s = ((t - shineT) / 3200) % 1.4 - .2, sh = c.createLinearGradient(cx - tw * .7, cy - fs * .5, cx + tw * .7, cy + fs * .5);
+      [[s - .08, "rgba(255,255,255,0)"], [s, "rgba(255,255,240,.85)"], [s + .08, "rgba(255,255,255,0)"]].forEach(([p, col]) => sh.addColorStop(Math.min(1, Math.max(0, p)), col));
+      c.save(); c.globalCompositeOperation = "source-atop"; c.restore();
+      c.fillStyle = sh; c.fillText("Samia", cx, cy);
+      c.lineWidth = 1; c.strokeStyle = "rgba(255,250,225,.7)"; c.strokeText("Samia", cx, cy - 1);
+      // little rings where the chain meets the name
+      [[-1, ch[0](1)], [1, ch[1](1)]].forEach(([sd, [x, y]]) => { const rg = c.createLinearGradient(x - 6, y - 6, x + 6, y + 6); rg.addColorStop(0, "#fff3c8"); rg.addColorStop(1, "#9a6522"); c.strokeStyle = rg; c.lineWidth = 2.6; c.beginPath(); c.arc(x, y, 5.5, 0, 7); c.stroke(); });
+      // small ruby heart under the name, set in gold
+      const hx = cx, hy = cy + fs * .6, b = 1 + Math.sin(t / 420) * .04;
+      c.strokeStyle = "#d9a24c"; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy + fs * .27); c.lineTo(hx, hy - 16); c.stroke();
+      c.fillStyle = "#c8923e"; heart(hx, hy, 19 * b); const rb = c.createRadialGradient(hx - 5, hy - 6, 1, hx, hy, 18); rb.addColorStop(0, "#ff8095"); rb.addColorStop(.5, "#c8102e"); rb.addColorStop(1, "#5a0010"); c.fillStyle = rb; heart(hx, hy + 1, 15 * b); c.fillStyle = "rgba(255,255,255,.75)"; heart(hx - 5, hy - 4, 3.5);
+      // twinkles on the gold
+      for (let i = 0; i < 7; i++) { const tw2 = (t / 650 + i * 1.37) % 3.2; if (tw2 < 1) { const q = Math.sin(tw2 * Math.PI) * 10, x = cx + Math.sin(i * 4.1) * tw * .46, y = cy + Math.cos(i * 2.7) * fs * .22; c.fillStyle = "#fffbe8"; c.beginPath(); for (let k = 0; k < 8; k++) { const r = k % 2 ? q * .16 : q, an = k * Math.PI / 4; c.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); } c.fill(); } }
       c.globalAlpha = 1;
     }
   })();
@@ -414,7 +462,7 @@ function final() {
 
 /* ---------- letter ---------- */
 function letter() {
-  show("letter"); radio.release();
+  show("letter"); radio.letter();
   const b = $("letter-body"); b.innerHTML = ""; $("s-letter").scrollTop = 0;
   LETTER.forEach((t) => { const p = document.createElement("p"); p.textContent = t; b.appendChild(p); });
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { root: $("s-letter"), threshold: .3 });

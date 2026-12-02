@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&family=Parisienne&display=swap">
-  <link rel="stylesheet" href="app.css?v=30">
+  <link rel="stylesheet" href="app.css?v=32">
 </head>
 <body data-screen="load">
 
@@ -76,7 +76,7 @@
 <!-- DASHBOARD: the car screen plays our songs, whole -->
 <div class="dash" id="dash">
   <div class="dash-in">
-    <div class="screen" id="screen"><div id="yt"></div><div class="art"><div class="vinyl" id="vinyl"><i></i></div><small id="art-t"></small></div><p class="tap-music" id="tap-music" hidden>tapi hna bach tkhdem l'oghniya ♪</p></div>
+    <div class="screen" id="screen"><div class="art"><div class="vinyl" id="vinyl"><i></i></div><small id="art-t"></small></div></div>
     <div class="side">
       <button class="dbtn rbtn" id="r-btn" aria-expanded="false"><i class="ic">♪</i><span>Radio</span></button>
       <div class="song"><b id="r-t"></b><span id="r-a"></span></div>
@@ -87,6 +87,16 @@
   </div>
 </div>
 <audio id="song" preload="none"></audio>
+
+<!-- songs from her phone -->
+<div class="songs" id="songs" hidden>
+  <div class="songs-in">
+    <button class="x" id="songs-x" aria-label="Sed">✕</button>
+    <h2 class="script">L'oghniyat dyalna</h2>
+    <p>Tapi 3la kol oghniya w khtari l fichier dyalha mn tilifounk. Katkhdem kamla, w katb9a ghir 3endek.</p>
+    <div id="songs-list"></div>
+  </div>
+</div>
 
 <!-- LOADING -->
 <section class="scr on" id="s-load"><svg class="load-bow"><use href="#bow"/></svg><p class="load-t" id="load-t">kan7emmi l moteur…</p><div class="load-bar"><i id="load-fill"></i></div></section>
@@ -109,6 +119,7 @@
     <div class="swatches" id="swatches"></div>
     <button class="cta" id="start">7elli lcadeau w sougi</button>
     <button class="txt" id="resume" hidden>Kemmli mn fin w9efti</button>
+    <button class="txt songs-btn" id="songs-btn">🎵 <span>Zidi l'oghniyat kamlin</span></button>
   </div>
 </section>
 
@@ -202,6 +213,6 @@
   <div class="bk-ctl"><button id="bk-prev" aria-label="Page li 9bel">‹</button><span id="bk-n"></span><button id="bk-next" aria-label="Page jaya">›</button></div>
 </section>
 
-<script type="module" src="game.js?v=30"></script>
+<script type="module" src="game.js?v=32"></script>
 </body>
 </html>

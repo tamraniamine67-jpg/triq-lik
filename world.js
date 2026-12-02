@@ -1,4 +1,4 @@
-import { REGIONS } from "./data.js?v=30";
+import { REGIONS } from "./data.js?v=32";
 
 let T; // three
 export const W = { items: [], x: 0, dist: 0, dead: [] };
@@ -52,7 +52,7 @@ export async function initWorld(three, canvas) {
   W.T = T;
   bend.value = new T.Vector2(0, -.00016);
   rend = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  W.phone = Math.min(innerWidth, innerHeight) < 820; W.pr = Math.min(devicePixelRatio || 1, W.phone ? 1.5 : 2);
+  W.phone = Math.min(innerWidth, innerHeight) < 820; W.pr = Math.min(devicePixelRatio || 1, W.phone ? 1.3 : 2);
   rend.setPixelRatio(W.pr);
   rend.toneMapping = T.ACESFilmicToneMapping; rend.toneMappingExposure = 1.0;
   scene = new T.Scene();
@@ -165,7 +165,7 @@ function initPost() {
     P.blur = mk("varying vec2 v; uniform sampler2D t; uniform vec2 d; void main(){vec3 c=texture2D(t,v).rgb*.2042; c+=(texture2D(t,v+d*1.4).rgb+texture2D(t,v-d*1.4).rgb)*.3040; c+=(texture2D(t,v+d*3.3).rgb+texture2D(t,v-d*3.3).rgb)*.0939; gl_FragColor=vec4(c,1.);}", { t: { value: null }, d: { value: new T.Vector2() } });
     P.comp = mk("varying vec2 v; uniform sampler2D a,b; void main(){gl_FragColor=vec4(texture2D(a,v).rgb*.2+texture2D(b,v).rgb*.32,1.);}", { a: { value: null }, b: { value: null } }, true);
   }
-  Object.assign(P, { frame, a: rt(4), b: rt(4), c: rt(10), d: rt(10) }); post = P; W.post = P;
+  Object.assign(P, { frame, a: rt(4), b: rt(4), c: rt(10), d: rt(10) }); post = P; W.post = P; if (W.phone && P.first !== false) { P.on = false; P.first = false; }
 }
 const _o = { x: 0, y: 0 };
 function runPost() {

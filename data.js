@@ -44,7 +44,7 @@ export const STOPS = [
     txt: ["fi had nhar ahyati kn ty7 lya moral bzaaaf o bsbak 7siit bi far7a o tl3 lya moral", "o zdt bghyt ktr o ktr 7iit ktfkri lina bjoj o 3tytini hdra li knt 5asani"] },
   { sign: "Mahatta 3", song: 2, t: "Awl tswira tsawrnaha m3a b3dytna", img: "s3", seal: "#2f66b5",
     txt: ["Had tswira kat3ni lia bzaf a kbida dyli 7iit fi nhar li 9blo 3tytini dik snsla li mn9drch nhydha hyati kmla li a3z ma amlk o aghla haja 3ndi", "o knt dik dahka dyalk hya a7sn dahka chft fi hyati 7it kny far7a f 3inik ktban", "o kna lbsiin bjoj lon lbyad o blama nkono mtaf9in ❤️"] },
-  { sign: "Mahatta 4", song: 0, t: "Aktr photo kdahkni o kt3jbni", seal: "#e0719c",
+  { sign: "Mahatta 4", song: 3, img: "s4", t: "Aktr photo kdahkni o kt3jbni", seal: "#e0719c",
     txt: ["aktr photo kdahkni o kt3jbni 7iit saybnaha bjoj o dhkna 3liha", "hna kna gdam fi sawy3 o kna chfna reel fih zoj dyrin hdo o golna aji nsyboha ta hna", "o kna fr7anin bzzzf 😂❤️"] },
 ];
 
@@ -61,9 +61,10 @@ export const LETTER = [
 // Extraits rasmiyin dyal Apple Music (bla téléchargement)
 const AP = "https://audio-ssl.itunes.apple.com/itunes-assets/";
 export const RADIO = [
-  { yt: "GEucCNFsr84", t: "Ya Helou", a: "Adam", src: AP + "AudioPreview211/v4/86/ea/6b/86ea6b59-f655-476d-4e17-9e1568ae5e6a/mzaf_11286463006796393482.plus.aac.p.m4a", id: 1825674152, c: "it", url: "https://music.apple.com/it/album/ya-helou/1825674151?i=1825674152" },
-  { yt: "zSW1FiWufpo", t: "60 Dqiqa Haiah", a: "Assala", src: AP + "AudioPreview211/v4/41/43/92/414392dc-96bb-13d3-f485-1feba72e27c8/mzaf_14807652173041138310.plus.aac.p.m4a", id: 1838474806, c: "sa", url: "https://music.apple.com/sa/song/1838474806" },
-  { yt: "LsyviHWrNB4", t: "خطية", a: "Bessan Ismail × Fouad Jned", src: AP + "AudioPreview211/v4/2c/0e/de/2c0edecc-f1a6-9975-f9ce-7cabac85d50a/mzaf_16704427812202515355.plus.aac.p.m4a", id: 1812984678, c: "it", url: "https://music.apple.com/it/album/1812984669?i=1812984678" },
+  { t: "Ya Helou", a: "Adam", src: AP + "AudioPreview211/v4/86/ea/6b/86ea6b59-f655-476d-4e17-9e1568ae5e6a/mzaf_11286463006796393482.plus.aac.p.m4a", id: 1825674152, c: "it", url: "https://music.apple.com/it/album/ya-helou/1825674151?i=1825674152" },
+  { t: "60 Dqiqa Haiah", a: "Assala", src: AP + "AudioPreview211/v4/41/43/92/414392dc-96bb-13d3-f485-1feba72e27c8/mzaf_14807652173041138310.plus.aac.p.m4a", id: 1838474806, c: "sa", url: "https://music.apple.com/sa/song/1838474806" },
+  { t: "خطية", a: "Bessan Ismail × Fouad Jned", src: AP + "AudioPreview211/v4/2c/0e/de/2c0edecc-f1a6-9975-f9ce-7cabac85d50a/mzaf_16704427812202515355.plus.aac.p.m4a", id: 1812984678, c: "it", url: "https://music.apple.com/it/album/1812984669?i=1812984678" },
+  { t: "Lovesong", a: "Adele", src: AP + "AudioPreview221/v4/20/4b/bb/204bbb2f-9f43-4ae1-8d3e-92f7bfa6288a/mzaf_8140043482705344038.plus.aac.p.m4a", id: 403037914, c: "it", url: "https://music.apple.com/it/song/403037914" },
 ];
 
 export const GIFTS = [
