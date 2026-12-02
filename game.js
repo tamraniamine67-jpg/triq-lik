@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=26";
-import { initWorld, update, resize, ready, W } from "./world.js?v=26";
-import { startParty } from "./party.js?v=26";
-import { audio } from "./audio.js?v=26";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=28";
+import { initWorld, update, resize, ready, W } from "./world.js?v=28";
+import { startParty } from "./party.js?v=28";
+import { audio } from "./audio.js?v=28";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -444,10 +444,11 @@ function permis() {
     c.save(); c.beginPath(); c.rect(40, 130, 300, 400); c.clip(); if (img.complete && img.naturalWidth) c.drawImage(img, 40, 130, 300, 400); c.restore(); c.strokeStyle = "#c8923e"; c.lineWidth = 6; c.strokeRect(40, 130, 300, 400);
     c.textAlign = "left"; c.fillStyle = "#3a0f17";
     const rows = PERMIS.rows.slice(0, 7), gap = 400 / Math.max(5, rows.length);
+    c.font = "500 25px Jost,sans-serif"; const vx = Math.min(640, 380 + Math.max(...rows.map((r) => c.measureText(r[0]).width)) + 26);
     rows.forEach(([lab, val], i) => {
-      const y = 150 + i * gap + gap / 2 - 18; val = val.replace("{car}", model.toUpperCase()).replace("{gold}", g.gold);
+      const y = 150 + i * gap + gap / 2 - 18; val = val.replace("{car}", model.toUpperCase()).replace("{color}", (COLORS.find((k) => k.c === color) || {}).f || "").replace("{gold}", g.gold).trim();
       c.font = "500 25px Jost,sans-serif"; c.fillStyle = "#a30d26"; c.fillText(lab, 380, y);
-      c.fillStyle = "#3a0f17"; let fz = i ? 33 : 40; do { c.font = `${i ? 500 : 600} ${fz}px Jost,sans-serif`; fz -= 2; } while (c.measureText(val).width > 400 && fz > 18); c.fillText(val, 560, y);
+      c.fillStyle = "#3a0f17"; let fz = i ? 33 : 40; do { c.font = `${i ? 500 : 600} ${fz}px Jost,sans-serif`; fz -= 2; } while (c.measureText(val).width > 960 - vx && fz > 18); c.fillText(val, vx, y);
       c.strokeStyle = "rgba(163,13,38,.15)"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(380, y + gap / 2); c.lineTo(960, y + gap / 2); c.stroke();
     });
     c.font = "500 27px Jost,sans-serif"; c.fillStyle = "#7a5a3a"; c.fillText(PERMIS.foot, 40, 584); c.textAlign = "right"; c.fillStyle = "#a30d26"; c.fillText(PERMIS.corner, 960, 584);

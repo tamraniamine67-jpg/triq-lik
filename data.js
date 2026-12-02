@@ -12,7 +12,7 @@ export const INTRO = [
 ];
 
 export const COLORS = [
-  { n: "7mer", c: 0xb00a22 }, { n: "beige", c: 0xd9c19a }, { n: "k7el", c: 0x0c0c10 }, { n: "ghoz", c: 0xf08db4 }, { n: "zre9", c: 0x1c4fb8 },
+  { n: "7mer", f: "7mra", c: 0xb00a22 }, { n: "beige", f: "beige", c: 0xd9c19a }, { n: "k7el", f: "k7la", c: 0x0c0c10 }, { n: "ghoz", f: "ghoz", c: 0xf08db4 }, { n: "zre9", f: "zer9a", c: 0x1c4fb8 },
 ];
 
 // l alwan li katbghi Samia: k7el + 7mer, beige, zre9, ghoz
@@ -74,7 +74,7 @@ export const BUMPS = ["Hhhh b chwiya 3la tomobila!", "Hadak ma chafekch, nti li 
 
 // Rissala mn Samia: katwsel l tilifoun dyal Amine (app ntfy, abonné l had topic)
 export const NOTIFY = "https://ntfy.sh/triq-lik-d3ae8d307753c57c";
-export const PERMIS = { title: "Permis dyal 9elbi", rows: [["Smiya", "Samia"], ["Chkoun hiya", "Mlika dyali"], ["Mn nhar", "20.12.2024"], ["Salya nhar", "Ma kaynach"], ["Tomobila", "BMW {car}"], ["Triq", "9 000 km, kamlin"], ["Dhab", "{gold} ♥"]], foot: "Sal7 f ga3 l'9loub… la, ghir f 9elbi.", corner: "2 ans · 20.12.2026" };
+export const PERMIS = { title: "Permis dyal 9elbi", rows: [["Smiya w knya", "Samia Jarmouni"], ["L9ab dyalha f 9elbi", "Hyati w Molat 9lbi"], ["Mn nhar", "20.12.2024"], ["Sala7iya", "Mada l7ayat, dnya w akhira"], ["Tomobila", "BMW {car} {color}"], ["Dhab", "{gold} ♥"]], foot: "Sal7a l 9lbi bo7do", corner: "2 ans · 20.12.2026" };
 export const UI = {};
 export let SIGNOFF = "Kanbghik bzaf";
 export const PARTY = { hint: "Kol tapi = ch-har dyalna.\nTapi 3la sma 24 mra", title: "Kmelna 2 ans a hyati", sub: "730 nhar m3a ba3dyatna, w ba9i l3omr kaml inchallah ❤️" };
