@@ -453,3 +453,6 @@ body[data-screen=drive]:not(.mini) .rbtn span::after{content:" · nzzel"}
 .side .turbo{grid-column:2;grid-row:3;height:34px!important;padding:0 12px;border-radius:12px!important;flex:none!important;width:auto}
 .side .turbo .ic{font-size:.95rem}
 body.mini .side{flex-direction:unset}
+.us-cover{pointer-events:auto!important;cursor:pointer}
+.screen.thru .us-cover{pointer-events:none!important}
+.screen .tap-music{pointer-events:none}

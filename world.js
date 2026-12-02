@@ -1,4 +1,4 @@
-import { REGIONS } from "./data.js?v=39";
+import { REGIONS } from "./data.js?v=40";
 
 let T; // three
 export const W = { items: [], x: 0, dist: 0, dead: [] };
@@ -246,7 +246,11 @@ W.photo = (id, cap, z, neon) => {
   const posts = new T.Mesh(merge([[box(.5, 17, .6, -8.6, 8.5, -.3), 0xd9b27a], [box(.5, 17, .6, 8.6, 8.5, -.3), 0xd9b27a], [box(17.4, .5, .6, 0, 16.9, -.3), 0xd9b27a], [box(17.4, .4, .5, 0, 2.6, -.3), 0xd9b27a]]), vmat);
   const pm = B(new T.MeshBasicMaterial({ color: 0x201418, toneMapped: false, fog: false })), p = new T.Mesh(new T.PlaneGeometry(w, h).translate(0, by + h / 2, .05), pm);
   W.preload(id).then((t) => { if (t) { pm.map = t; pm.color.set(0xffffff); pm.needsUpdate = true; } });
-  const ct = cv(1024, 200, (c) => { c.fillStyle = "#f8ece0"; c.fillRect(0, 0, 1024, 200); c.fillStyle = "#8f0f27"; c.textAlign = "center"; c.textBaseline = "middle"; let s = 112; do { c.font = `600 ${s}px Jost,sans-serif`; s -= 4; } while (c.measureText(cap).width > 970 && s > 30); c.fillText(cap, 512, 104); });
+  const ct = cv(1024, 200, (c) => { c.fillStyle = "#f8ece0"; c.fillRect(0, 0, 1024, 200); c.fillStyle = "#8f0f27"; c.textAlign = "center"; c.textBaseline = "middle";
+    // klam twil: ytqsem 3la joj sotour, w ysghar ghir 9ed ma khass
+    const wrap = (sz) => { c.font = `600 ${sz}px Jost,sans-serif`; const words = cap.split(/\s+/), L = [""]; words.forEach((wd) => { const t = L[L.length - 1] ? L[L.length - 1] + " " + wd : wd; if (c.measureText(t).width <= 960 || !L[L.length - 1]) L[L.length - 1] = t; else L.push(wd); }); return L; };
+    let sz = 104, L = wrap(sz); while ((L.length > (sz > 84 ? 1 : 2) || L.some((l) => c.measureText(l).width > 960)) && sz > 34) { sz -= 4; L = wrap(sz); }
+    L.slice(0, 2).forEach((l, n, a) => c.fillText(l, 512, 100 + (n - (a.length - 1) / 2) * sz * 1.02)); });
   const cp = new T.Mesh(new T.PlaneGeometry(w + 2.4, 1.875).translate(0, by - 1.2, .12), B(new T.MeshBasicMaterial({ map: ct, toneMapped: false, fog: false })));
   const gl = new T.Mesh(new T.PlaneGeometry(22, 22).translate(0, by + h / 2, -.8), B(new T.MeshBasicMaterial({ map: glow, color: neon, transparent: true, opacity: .5, blending: T.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false })));
   o.add(gl, posts, f, p, cp); o.children.forEach((c) => (c.frustumCulled = false)); o.position.z = z; scene.add(o);
