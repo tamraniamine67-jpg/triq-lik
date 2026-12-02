@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=28";
-import { initWorld, update, resize, ready, W } from "./world.js?v=28";
-import { startParty } from "./party.js?v=28";
-import { audio } from "./audio.js?v=28";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=30";
+import { initWorld, update, resize, ready, W } from "./world.js?v=30";
+import { startParty } from "./party.js?v=30";
+import { audio } from "./audio.js?v=30";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -420,15 +420,30 @@ function letter() {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { root: $("s-letter"), threshold: .3 });
   [...b.children].forEach((p) => io.observe(p));
   const box = $("rp-t"); box.value = store.reply || ""; box.oninput = () => { store.reply = box.value; save(); };
+  // tsawer: mn camera wla mn tilifoun, katsghar 9bel ma tsifet
+  const pics = []; let sentPics = [];
+  const shrink = (file) => new Promise((ok) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); cv.toBlob((b) => ok(b || file), "image/jpeg", .86); }; img.onerror = () => { URL.revokeObjectURL(u); ok(file); }; img.src = u; });
+  const drawPics = () => { const box = $("rp-pics"); box.innerHTML = ""; pics.forEach((b, n) => { const d = document.createElement("div"); d.className = "rp-pic"; d.style.backgroundImage = `url(${b.url})`; const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("aria-label", "7eydi"); x.onclick = () => { URL.revokeObjectURL(b.url); pics.splice(n, 1); drawPics(); }; d.appendChild(x); box.appendChild(d); }); };
+  const addPics = async (e) => { const fs = [...e.target.files].slice(0, 6 - pics.length); e.target.value = ""; for (const f of fs) { const b = await shrink(f); b.url = URL.createObjectURL(b); pics.push(b); } drawPics(); if (fs.length) $("rp-st").textContent = ""; };
+  $("rp-cam").onchange = addPics; $("rp-gal").onchange = addPics;
   $("rp-send").onclick = async () => {
-    const t = box.value.trim(); if (!t) { $("rp-st").textContent = "Kteb chi haja 9bel ✍️"; box.focus(); return; }
-    $("rp-send").disabled = true; $("rp-st").textContent = "Kantsifetha…";
+    const t = box.value.trim(); if (!t && !pics.length) { $("rp-st").textContent = "Kteb chi haja wla zidi tswira 9bel ✍️"; box.focus(); return; }
+    $("rp-send").disabled = true; $("rp-st").textContent = pics.length ? "Kantsifet tsawer…" : "Kantsifetha…";
+    const u = new URL(NOTIFY), topic = u.pathname.slice(1); let ok = true;
     try {
-      const u = new URL(NOTIFY), r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic: u.pathname.slice(1), title: "Rissala mn Samia 💌", message: t, tags: ["love_letter"], priority: 4 }) });
-      if (!r.ok) throw 0;
-      $("rp-st").textContent = "Wslat l Amine ♥ ghadi yqraha daba"; store.sent = (store.sent || 0) + 1; save(); buzz([20, 40, 80]); audio.ring();
+      if (!pics.length) { const r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic, title: "Rissala mn Samia 💌", message: t, tags: ["love_letter"], priority: 4 }) }); ok = r.ok; }
+      for (let n = 0; n < pics.length; n++) {
+        const q = new URLSearchParams({ filename: `samia-${Date.now()}-${n + 1}.jpg`, title: pics.length > 1 ? `Tswira mn Samia 💌 (${n + 1}/${pics.length})` : "Tswira mn Samia 💌", tags: "camera_flash", priority: "4" });
+        if (n === 0 && t) q.set("message", t);
+        const r = await fetch(`${u.origin}/${topic}?${q}`, { method: "PUT", body: pics[n] }); if (!r.ok) ok = false;
+      }
+      if (!ok) throw 0;
+      $("rp-st").textContent = "Wslat l Amine ♥ ghadi ychoufha daba"; sentPics = pics.splice(0); setTimeout(drawPics, 2500); store.sent = (store.sent || 0) + 1; save(); buzz([20, 40, 80]); audio.ring();
     } catch (e) { $("rp-st").textContent = "Ma wslatch, chouf l'internet w 3awdi"; }
-    $("rp-send").disabled = false; $("rp-wa").hidden = false; $("rp-wa").href = "https://wa.me/?text=" + encodeURIComponent(t);
+    $("rp-send").disabled = false; $("rp-wa").hidden = false;
+    const files = (pics.length ? pics : sentPics).map((b, n) => new File([b], `samia-${n + 1}.jpg`, { type: "image/jpeg" }));
+    $("rp-wa").href = "https://wa.me/?text=" + encodeURIComponent(t || "💌");
+    $("rp-wa").onclick = (ev) => { if (files.length && navigator.canShare && navigator.canShare({ files })) { ev.preventDefault(); navigator.share({ files, text: t }).catch(() => {}); } };
   };
   $("lt-sign").textContent = SIGNOFF; $("lt-sign").hidden = !SIGNOFF; $("p-album").onclick = album; $("p-again").onclick = again;
 }

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&family=Parisienne&display=swap">
-  <link rel="stylesheet" href="app.css?v=28">
+  <link rel="stylesheet" href="app.css?v=30">
 </head>
 <body data-screen="load">
 
@@ -167,6 +167,8 @@
     <div class="reply" id="reply">
       <p class="kick" id="t-reply">Daba dorek… kteb lia</p>
       <textarea id="rp-t" rows="5" maxlength="2000" placeholder="Ay haja bghiti tgouliha lia…"></textarea>
+      <div class="rp-pics" id="rp-pics"></div>
+      <div class="rp-add"><label class="pill">📷 <span id="t-cam">Diri tswira</span><input type="file" id="rp-cam" accept="image/*" capture="user" hidden></label><label class="pill">🖼️ <span id="t-gal">Khtari tswira</span><input type="file" id="rp-gal" accept="image/*" multiple hidden></label></div>
       <button class="cta red" id="rp-send">Sifetha l Amine ♥</button>
       <p class="rp-st" id="rp-st" role="status"></p>
       <a class="txt" id="rp-wa" target="_blank" rel="noopener" hidden>Wla sifetha lih f WhatsApp</a>
@@ -190,6 +192,6 @@
   <div class="bk-ctl"><button id="bk-prev" aria-label="Page li 9bel">‹</button><span id="bk-n"></span><button id="bk-next" aria-label="Page jaya">›</button></div>
 </section>
 
-<script type="module" src="game.js?v=28"></script>
+<script type="module" src="game.js?v=30"></script>
 </body>
 </html>
