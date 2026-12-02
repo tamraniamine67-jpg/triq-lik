@@ -1,7 +1,7 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=36";
-import { initWorld, update, resize, ready, W } from "./world.js?v=36";
-import { startParty } from "./party.js?v=36";
-import { audio } from "./audio.js?v=36";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=37";
+import { initWorld, update, resize, ready, W } from "./world.js?v=37";
+import { startParty } from "./party.js?v=37";
+import { audio } from "./audio.js?v=37";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -260,13 +260,13 @@ const files = (() => {
 const radio = (() => {
   // source dyal kol oghniya: fichier mn tilifoun (kamla) > YouTube rasmi (kamla) > extrait Apple (30 s)
   const a = $("song"), own = {}, key = (k) => "song-" + RADIO[k].id;
-  let i = store.song || 0, want = false, held = false, started = false, adele = 0, fixed = {}, cur = "pv";
+  let i = store.song || 0, want = false, held = false, started = false, adele = 0, fixed = {}, cur = "yt";
   let yt = null, ytReady = false, ytOn = false, ytBusy = false, tapped = !!store.ytTapped;
   if (i >= RADIO.length) i = 0;
-  const pick = (k) => (own[k] ? "own" : ytReady && !RADIO[k].noYt ? "yt" : "pv");
+  const pick = (k) => (own[k] ? "own" : "yt"); let pending = false;
   const playing = () => (cur === "yt" ? ytOn : !a.paused);
   const ui = () => {
-    const on = playing(), s = RADIO[i]; $("r-t").textContent = s.t; $("r-a").textContent = s.a + (cur === "pv" ? " · 30 s" : "");
+    const on = playing(), s = RADIO[i]; $("r-t").textContent = s.t; $("r-a").textContent = s.a;
     $("r-play").textContent = on ? "❚❚" : "►"; $("r-play").setAttribute("aria-label", on ? "W9ef" : "Khddem"); $("vinyl").classList.toggle("on", on); $("art-t").textContent = "♪ " + s.t;
     $("screen").classList.toggle("yt", cur === "yt" && (ytOn || ytBusy));
     $("tap-music").hidden = !(cur === "yt" && want && !ytOn && !held && started && !tapped);
@@ -278,7 +278,8 @@ const radio = (() => {
   const play = () => { want = true; if (held) return; if (cur === "yt") { if (yt && yt.playVideo) yt.playVideo(); } else a.play().catch(ui); };
   const load = (k, say = true) => {
     i = (k + RADIO.length) % RADIO.length; store.song = i; save(); stopAll(); cur = pick(i);
-    if (cur === "yt") { ytBusy = true; yt.loadVideoById(RADIO[i].yt); if (held) setTimeout(() => yt.pauseVideo(), 200); want = true; }
+    if (cur === "yt" && !ytReady) { pending = true; want = true; }
+    else if (cur === "yt") { pending = false; ytBusy = true; yt.loadVideoById(RADIO[i].yt); if (held) setTimeout(() => yt.pauseVideo(), 200); want = true; }
     else { a.src = own[i] || RADIO[i].src; a.loop = cur === "pv"; a.currentTime = 0; play(); }
     ui(); if (say && started && g.screen === "drive") pop("♪ " + RADIO[i].t + " · " + RADIO[i].a, 2600);
   };
@@ -297,7 +298,7 @@ const radio = (() => {
     if (yt) return;
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player("yt", { videoId: RADIO[i].yt, playerVars: { playsinline: 1, rel: 0, controls: 1, modestbranding: 1 }, events: {
-        onReady: () => { ytReady = true; if (started && cur === "pv" && !own[i] && (a.paused || a.currentTime < 8)) load(i, false); ui(); },
+        onReady: () => { ytReady = true; if (pending && started) load(i, false); ui(); },
         onStateChange: (e) => {
           ytOn = e.data === 1; ytBusy = e.data === 3 || e.data === 1;
           if (e.data === 1) { if (!tapped) { tapped = true; store.ytTapped = 1; save(); } if (held) yt.pauseVideo(); want = true; }
@@ -305,12 +306,12 @@ const radio = (() => {
           if (e.data === 0 && cur === "yt") next();
           ui();
         },
-        onError: () => { RADIO[i].noYt = true; if (cur === "yt") load(i, false); },
+        onError: () => { if (cur === "yt") setTimeout(() => load(i + 1, false), 800); },
       } });
     };
     const sc = document.createElement("script"); sc.src = "https://www.youtube.com/iframe_api"; sc.async = true; document.head.appendChild(sc);
   }
-  $("r-play").onclick = () => { if (playing()) { want = false; stopAll(); ui(); } else { if (cur === "pv" && !a.getAttribute("src")) load(i, false); else play(); } };
+  $("r-play").onclick = () => { if (playing()) { want = false; stopAll(); ui(); } else if (cur === "yt" && !ytOn && !ytBusy) load(i, false); else play(); };
   $("r-next").onclick = () => { adele = 0; load(i + 1); }; $("r-prev").onclick = () => { adele = 0; load(i - 1); };
   // ---- l'oghniyat kamlin mn tilifoun (ikhtiyari) ----
   function songsUI() {
@@ -332,7 +333,7 @@ const radio = (() => {
     boot: bootYT,
     start() { started = true; ui(); },
     cue(k) { started = true; held = false; adele = 0; load(k ?? i); },
-    ensure() { started = true; held = false; if (!playing()) { if (cur === "pv" && !a.getAttribute("src")) load(i, false); else if (cur === "yt" && !ytOn && !want) load(i, false); else play(); } },
+    ensure() { started = true; held = false; if (!playing()) { if (cur === "yt" && !ytOn && !ytBusy) load(i, false); else play(); } },
     letter() { started = true; held = false; adele = 2; load(3, false); }, // bra lkher: kolchi kayw9ef w katkhdem Lovesong dyal Adele, mertin
     hold() { held = true; stopAll(); ui(); },
     release() { held = false; if (want && started) play(); ui(); },

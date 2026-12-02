@@ -1,4 +1,4 @@
-import { REGIONS } from "./data.js?v=36";
+import { REGIONS } from "./data.js?v=37";
 
 let T; // three
 export const W = { items: [], x: 0, dist: 0, dead: [] };
