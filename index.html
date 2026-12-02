@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a0a12">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Triq lik</title>
+  <meta name="description" content="9 000 km. Nti li ghatsougi.">
+  <meta property="og:title" content="Triq lik">
+  <meta property="og:description" content="9 000 km. Nti li ghatsougi.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23f6dfe0'/><path d='M16 26C6 19 5 14 5 11a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 3-1 8-11 15z' fill='%23b00a22'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&family=Parisienne&display=swap">
+  <link rel="stylesheet" href="app.css?v=26">
+</head>
+<body data-screen="load">
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0334c"/><stop offset="1" stop-color="#8f0f27"/></linearGradient>
+    <symbol id="bow" viewBox="0 0 220 150">
+      <path d="M104 66 C70 100 62 120 46 146 L70 138 L84 148 C92 118 104 96 112 74 Z" fill="#8f0f27"/>
+      <path d="M116 66 C150 100 158 120 174 146 L150 138 L136 148 C128 118 116 96 108 74 Z" fill="#8f0f27"/>
+      <path d="M106 60 C84 18 34 -4 12 16 C-6 34 6 86 30 94 C58 102 92 82 106 66 Z" fill="url(#g-red)"/>
+      <path d="M114 60 C136 18 186 -4 208 16 C226 34 214 86 190 94 C162 102 128 82 114 66 Z" fill="url(#g-red)"/>
+      <path d="M104 60 C82 40 54 34 34 44 C54 48 82 58 104 66 Z" fill="#7a0b1f" opacity=".55"/>
+      <path d="M116 60 C138 40 166 34 186 44 C166 48 138 58 116 66 Z" fill="#7a0b1f" opacity=".55"/>
+      <path d="M22 24 C42 16 70 26 90 46" stroke="#ff8fa0" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+      <path d="M198 24 C178 16 150 26 130 46" stroke="#ff8fa0" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+      <rect x="94" y="46" width="32" height="36" rx="11" fill="#b8122d"/><path d="M102 50v26M118 50v26" stroke="#8f0f27" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="rose" viewBox="0 0 120 120">
+      <path d="M62 70 C70 92 88 104 112 108 M66 80 C84 74 98 80 104 92 M74 92 C72 106 80 114 92 116" fill="none" stroke="#7d9468" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 78c14-10 26-6 30 6-12 6-24 4-30-6z M72 94c-8 10-6 20 4 24 6-10 4-20-4-24z" fill="#8fa678"/>
+      <circle cx="46" cy="46" r="34" fill="#e9a3b4"/>
+      <path d="M14 52 C8 26 34 6 56 14 C80 18 88 46 74 64 C60 82 22 80 14 52Z" fill="#d95c7a"/>
+      <path d="M24 50 C20 30 40 18 56 26 C72 32 74 52 62 60 C48 70 28 66 24 50Z" fill="#c53a5c"/>
+      <path d="M34 48 C32 36 46 30 55 37 C64 44 60 54 52 56 C43 58 36 55 34 48Z" fill="#a81f43"/>
+      <path d="M44 46c2-6 10-4 9 2-1 4-7 4-7 0" fill="none" stroke="#f0b0c0" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+<div class="cine-t" id="cine-t"><small id="cine-s"></small><b id="cine-b"></b></div>
+
+<!-- HUD -->
+<div class="hud" id="hud">
+  <div class="hud-card">
+    <p class="when" id="when">Décembre 2024</p>
+    <div class="route"><span>20.12.24</span><div class="route-line"><i id="route-fill"></i><b id="route-dot">♥</b></div><span>20.12.26</span></div>
+    <p class="km">ba9i lina <b id="km">9 000</b> km</p>
+  </div>
+</div>
+<div class="title-card" id="title-card"><small id="tc-n"></small><b id="tc-t"></b></div>
+<div class="nick" id="nick"><span id="nick-t"></span></div>
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
+<div class="steer-hint" id="steer-hint"><span>◄</span> jerri sba3ek bach tsougi <span>►</span></div>
+
+<!-- DASHBOARD: the car screen plays our songs, whole -->
+<div class="dash" id="dash">
+  <div class="dash-in">
+    <div class="screen" id="screen"><div id="yt"></div><div class="art"><div class="vinyl" id="vinyl"><i></i></div><small id="art-t"></small></div><p class="tap-music" id="tap-music" hidden>tapi hna bach tkhdem l'oghniya ♪</p></div>
+    <div class="side">
+      <button class="dbtn rbtn" id="r-btn" aria-expanded="false"><i class="ic">♪</i><span>Radio</span></button>
+      <div class="song"><b id="r-t"></b><span id="r-a"></span></div>
+      <div class="ctl"><button id="r-prev" aria-label="L'oghniya li 9bel">⏮&#xFE0E;</button><button class="play" id="r-play" aria-label="Khddem">►</button><button id="r-next" aria-label="L'oghniya jaya">⏭&#xFE0E;</button></div>
+      <div class="meters"><div class="cluster" id="cluster"><div><b id="speed">0</b><small>km/h</small></div></div><div class="gold"><b id="gold">0</b><small>♥ dhab</small></div></div>
+      <button class="dbtn turbo" id="turbo" disabled><em id="turbo-fill"></em><span><i class="ic">M</i> Turbo</span></button>
+    </div>
+  </div>
+</div>
+<audio id="song" preload="none"></audio>
+
+<!-- LOADING -->
+<section class="scr on" id="s-load"><svg class="load-bow"><use href="#bow"/></svg><p class="load-t" id="load-t">kan7emmi l moteur…</p><div class="load-bar"><i id="load-fill"></i></div></section>
+
+<!-- LOCK: wrapped gift -->
+<section class="scr" id="s-lock">
+  <i class="rib v"></i><i class="rib h"></i><svg class="lock-bow"><use href="#bow"/></svg>
+  <div class="tag"><p class="script">L Samia</p><p>Had lcadeau kayt7el nhar <b>20.12.2026</b></p>
+    <div class="cd"><div><b id="cd-d">0</b><small>nhar</small></div><div><b id="cd-h">00</b><small>sa3a</small></div><div><b id="cd-m">00</b><small>d9i9a</small></div><div><b id="cd-s">00</b><small>tanya</small></div></div></div>
+</section>
+
+<!-- INTRO -->
+<section class="scr" id="s-intro"><p class="intro-line" id="intro-line"></p><p class="tap-hint" id="t-tap">tapi bach tkemmli</p></section>
+
+<!-- GARAGE -->
+<section class="scr" id="s-garage">
+  <header><h1 class="script">Triq lik</h1><p class="lead" id="t-garage">2 ans · Khtari tomobila dyalek</p></header>
+  <div class="garage-ui">
+    <div class="seg" id="seg-model"><button data-m="m4" class="on">M4</button><button data-m="m3">M3</button></div>
+    <div class="swatches" id="swatches"></div>
+    <button class="cta" id="start">7elli lcadeau w sougi</button>
+    <button class="txt" id="resume" hidden>Kemmli mn fin w9efti</button>
+  </div>
+</section>
+
+<!-- PHOTO -->
+<section class="scr photo" id="s-photo">
+  <div class="pola"><svg class="pola-bow"><use href="#bow"/></svg><img id="ph-img" alt=""><p id="ph-cap"></p></div>
+  <p class="ph-n" id="ph-n"></p>
+  <button class="cta" id="ph-go">Kemmli triq</button>
+</section>
+
+<!-- STOP: letter -->
+<section class="scr stop" id="s-stop">
+  <div class="env-wrap" id="env-wrap">
+    <p class="env-n" id="st-n"></p><p class="env-d" id="st-d"></p>
+    <button class="env" id="env" aria-label="7elli l bra"><i class="env-back"></i><i class="env-paper"></i><i class="env-front"></i><i class="env-flap"></i><i class="seal" id="seal">♥</i></button>
+    <p class="env-h" id="t-env">tapi 3la l9elb bach t7elli l bra</p>
+  </div>
+  <article class="paper" id="paper">
+    <svg class="pr a"><use href="#rose"/></svg><svg class="pr b"><use href="#rose"/></svg>
+    <p class="paper-n"><span id="pp-n"></span> <span class="pp-d" id="pp-d"></span></p>
+    <h2 id="st-t"></h2>
+    <figure class="pic" id="st-pic" hidden><img id="st-img" alt="Awl tswira dyalna bjoj"></figure>
+    <div class="msg" id="st-msg"><small>Samia</small><p id="st-msg-t"></p></div>
+    <div class="paper-txt" id="st-text"></div>
+    <p class="script sg">Amine</p>
+    <button class="cta red" id="st-go">Kemmli triq</button>
+  </article>
+</section>
+
+<!-- VOICE SURPRISE: it plays by itself and leaves by itself -->
+<section class="voice" id="s-voice" aria-live="polite">
+  <div class="vo-card" id="vo-card">
+    <div class="avatar">A</div>
+    <p class="vo-n">Amine</p><p class="vo-s" id="t-voice">3endo chi haja ygoulha lik… sme3i</p>
+    <canvas id="wave" width="600" height="120"></canvas>
+    <div class="vo-bar"><i id="vo-bar"></i></div><p class="call-time" id="call-time">0:00</p>
+    <button class="cta" id="vo-tap" hidden>Tapi hna ♥</button>
+  </div>
+  <audio id="vocal" src="vocal.m4a?v=2" preload="auto" playsinline></audio>
+</section>
+
+<!-- CELEBRATION -->
+<section class="scr party" id="s-party">
+  <canvas id="pt-cv" aria-label="Sma: tapi bach tl9i feux d'artifice"></canvas>
+  <p class="pt-month" id="pt-month"></p>
+  <p class="pt-hint" id="pt-hint"></p>
+  <p class="pt-count" id="pt-count"></p>
+  <div class="pt-after" id="pt-after" hidden><h2 class="script" id="pt-title"></h2><p id="pt-sub"></p><p class="pt-dates">20.12.2024 → 20.12.2026</p><button class="cta" id="pt-go">Kayn lcadeau dyalek</button></div>
+</section>
+
+<!-- FINAL -->
+<section class="scr final" id="s-final">
+  <canvas id="gold-cv" aria-hidden="true"></canvas>
+  <div class="fin" id="fin-1"><p class="km0"><b>2</b> ans</p><p class="lead2">F triq jm3ti <b id="fin-gold">0</b> 9elb dyal dhab… chouf chno ghanssayb bihom.</p><button class="cta" id="fin-melt">Dewwbi dhab</button></div>
+  <div class="fin" id="fin-2" hidden><p class="lead2">Dhab li jm3ti kaml wella smiytek.</p><button class="cta" id="fin-next">Hak l permis dyalek</button></div>
+</section>
+
+<section class="scr letter" id="s-letter">
+  <article class="paper on">
+    <svg class="pr a"><use href="#rose"/></svg><svg class="pr b"><use href="#rose"/></svg>
+    <p class="kick" id="t-dear">L Samia</p>
+    <div id="letter-body" class="paper-txt"></div>
+    <p class="script sg">Amine</p>
+    <p class="two">2 ans <i>♥</i> 20.12.2024 → 20.12.2026</p>
+    <p class="kick end" id="lt-sign"></p>
+    <div class="reply" id="reply">
+      <p class="kick" id="t-reply">Daba dorek… kteb lia</p>
+      <textarea id="rp-t" rows="5" maxlength="2000" placeholder="Ay haja bghiti tgouliha lia…"></textarea>
+      <button class="cta red" id="rp-send">Sifetha l Amine ♥</button>
+      <p class="rp-st" id="rp-st" role="status"></p>
+      <a class="txt" id="rp-wa" target="_blank" rel="noopener" hidden>Wla sifetha lih f WhatsApp</a>
+    </div>
+    <figure class="us"><img src="img/us.svg" alt="Ana w nti f tomobila, katdhko"><figcaption id="t-us">Ana w nti… f triq dyalna, dima 🚗</figcaption></figure>
+  </article>
+  <div class="row"><button class="txt" id="p-album">Album d triq</button><button class="txt" id="p-again">Sougi mra okhra</button></div>
+</section>
+
+<section class="scr permis" id="s-permis">
+  <div class="permis-in">
+    <h2 class="script" id="t-permis">Rb7ti l permis</h2>
+    <canvas id="permis-cv" width="1000" height="630"></canvas>
+    <div class="row"><button class="cta" id="p-save">Sajjlih</button><button class="cta red" id="to-letter">Ba9i lik bra… hiya lkher</button></div>
+  </div>
+</section>
+
+<section class="scr album" id="s-album">
+  <button class="x" id="al-x" aria-label="Sed">✕</button>
+  <div class="book" id="book"></div>
+  <div class="bk-ctl"><button id="bk-prev" aria-label="Page li 9bel">‹</button><span id="bk-n"></span><button id="bk-next" aria-label="Page jaya">›</button></div>
+</section>
+
+<script type="module" src="game.js?v=26"></script>
+</body>
+</html>

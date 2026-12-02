@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 760">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9fbb"/><stop offset=".45" stop-color="#ffc6c4"/><stop offset=".8" stop-color="#ffe7cf"/><stop offset="1" stop-color="#fff3df"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#ffefd2"/><stop offset="1" stop-color="#ffe0c8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0405c"/><stop offset=".35" stop-color="#d11d3a"/><stop offset="1" stop-color="#8a0a20"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7088"/><stop offset="1" stop-color="#c5112f"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1b2e"/><stop offset="1" stop-color="#1c0b18"/></linearGradient>
+    <linearGradient id="hij" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6d3df"/><stop offset=".6" stop-color="#94b9ca"/><stop offset="1" stop-color="#7aa1b4"/></linearGradient>
+    <linearGradient id="skinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde3d2"/><stop offset="1" stop-color="#f6cdb6"/></linearGradient>
+    <linearGradient id="skinB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3caa8"/><stop offset="1" stop-color="#e2ad86"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c6"/><stop offset=".5" stop-color="#e2b062"/><stop offset="1" stop-color="#a8752e"/></linearGradient>
+    <radialGradient id="blush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7d98" stop-opacity=".75"/><stop offset="1" stop-color="#ff7d98" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6a0a22" flood-opacity=".28"/></filter>
+    <clipPath id="win"><path d="M178 470 L210 318 Q222 286 262 284 L720 284 Q770 286 800 330 L858 470 Z"/></clipPath>
+    <symbol id="heart" viewBox="-10 -10 20 20"><path d="M0 8 C-12 0 -9 -9 -4 -9 C-2 -9 0 -7 0 -5 C0 -7 2 -9 4 -9 C9 -9 12 0 0 8Z"/></symbol>
+  </defs>
+
+  <!-- sky -->
+  <rect width="1000" height="760" fill="url(#sky)"/>
+  <circle cx="828" cy="200" r="170" fill="url(#sun)"/>
+  <circle cx="828" cy="200" r="58" fill="#fffaf2"/>
+  <g fill="#fff" opacity=".85">
+    <path d="M70 150 q20-34 58-22 q18-30 56-12 q40 2 36 36 q4 22-28 24 h-110 q-34-2-12-26z"/>
+    <path d="M560 96 q14-24 42-16 q14-20 40-8 q30 2 26 26 q2 16-20 18 h-82 q-24-2-6-20z" opacity=".8"/>
+  </g>
+  <!-- far hills and cypress -->
+  <path d="M0 430 Q120 360 240 400 T480 380 T720 395 T1000 370 V760 H0Z" fill="#eaa9bf"/>
+  <path d="M0 470 Q150 420 300 452 T620 440 T1000 430 V760 H0Z" fill="#d98aa8"/>
+  <g fill="#9a5a78" opacity=".55">
+    <path d="M90 455 q8-60 14 0z"/><path d="M118 458 q9-80 16 0z"/><path d="M890 440 q8-64 14 0z"/><path d="M916 445 q9-84 16 0z"/>
+  </g>
+  <!-- road with speed -->
+  <rect y="640" width="1000" height="120" fill="#6a4152"/>
+  <g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"><path d="M40 712 h120"/><path d="M330 712 h120"/><path d="M620 712 h120"/><path d="M910 712 h120"/></g>
+  <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <path d="M880 250 h90"/><path d="M900 300 h70"/><path d="M40 230 h80"/><path d="M20 280 h60"/><path d="M900 560 h80"/><path d="M930 600 h50"/>
+  </g>
+
+  <!-- car -->
+  <g filter="url(#sh)">
+    <path d="M-30 470 Q-10 420 60 410 L150 400 Q175 300 220 268 Q250 250 300 248 L700 246 Q770 246 820 290 L880 370 Q960 380 1040 400 L1040 690 L-30 690Z" fill="url(#body)"/>
+    <path d="M220 268 Q250 250 300 248 L700 246 Q770 246 820 290 L806 296 Q760 262 700 262 L300 264 Q258 266 232 282Z" fill="url(#roof)"/>
+  </g>
+  <path d="M-30 520 Q300 492 1040 506" stroke="#ff8a9e" stroke-width="5" fill="none" opacity=".6"/>
+  <path d="M-30 600 Q400 584 1040 590" stroke="#6e0718" stroke-width="3" fill="none" opacity=".45"/>
+  <!-- window opening -->
+  <path d="M178 470 L210 318 Q222 286 262 284 L720 284 Q770 286 800 330 L858 470 Z" fill="url(#glass)"/>
+  <path d="M178 470 L210 318 Q222 286 262 284 L720 284 Q770 286 800 330 L858 470" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <g clip-path="url(#win)">
+    <path d="M610 284 L560 470" stroke="#120610" stroke-width="22"/>
+    <path d="M260 300 L330 300 L250 460 L200 460Z" fill="#fff" opacity=".06"/>
+  </g>
+
+  <!-- hijab tails flowing behind, in the wind -->
+  <g>    <!-- hijab flowing in the wind -->
+    <path d="M520 236 Q600 150 700 140 Q780 136 840 104 Q820 168 740 186 Q650 200 560 270Z" fill="#8fb2c3" opacity=".95"/>
+    <path d="M530 280 Q600 214 700 206 Q770 200 830 176 Q806 236 730 248 Q640 262 560 320Z" fill="#a9c8d6"/>
+  </g>
+
+  <!-- HIM (back seat side, behind her) -->
+  <g id="him">
+    <!-- hair back puff -->
+    <g fill="#2a1712">
+      <circle cx="636" cy="210" r="62"/><circle cx="590" cy="196" r="46"/><circle cx="684" cy="204" r="44"/><circle cx="700" cy="250" r="40"/><circle cx="574" cy="240" r="38"/>
+    </g>
+    <!-- neck + turtleneck -->
+    <path d="M612 360 h52 v40 h-52z" fill="url(#skinB)"/>
+    <path d="M572 392 Q638 372 708 392 L716 470 L564 470Z" fill="#f8f4ee"/>
+    <path d="M590 372 Q638 356 690 372 L694 404 Q638 390 586 404Z" fill="#fffdf8" stroke="#d9d1c6" stroke-width="3"/>
+    <g stroke="#ddd3c6" stroke-width="3" fill="none"><path d="M600 410 l18 26 l-18 26"/><path d="M640 410 l18 26 l-18 26"/><path d="M680 410 l18 26 l-18 26"/></g>
+    <!-- face -->
+    <ellipse cx="638" cy="300" rx="72" ry="80" fill="url(#skinB)"/>
+    <ellipse cx="566" cy="306" rx="14" ry="20" fill="#e2ad86"/><ellipse cx="710" cy="306" rx="14" ry="20" fill="#e2ad86"/>
+    <ellipse cx="596" cy="326" rx="20" ry="11" fill="url(#blush)"/><ellipse cx="682" cy="326" rx="20" ry="11" fill="url(#blush)"/>
+    <!-- happy closed eyes -->
+    <g fill="none" stroke="#2a1712" stroke-width="6" stroke-linecap="round"><path d="M592 300 q16-18 32 0"/><path d="M652 300 q16-18 32 0"/></g>
+    <g fill="none" stroke="#2a1712" stroke-width="5" stroke-linecap="round"><path d="M590 272 q16-8 34-2"/><path d="M652 270 q18-6 34 2"/></g>
+    <!-- laughing mouth -->
+    <path d="M612 334 Q638 334 664 334 Q660 370 638 372 Q616 370 612 334Z" fill="#7a1626"/>
+    <path d="M622 356 Q638 348 654 356 Q648 370 638 370 Q628 370 622 356Z" fill="#ff8a9a"/>
+    <path d="M614 334 h48 v6 q-24 4-48 0z" fill="#fff"/>
+    <!-- hair front: curly -->
+    <g fill="#2a1712">
+      <circle cx="586" cy="236" r="26"/><circle cx="614" cy="222" r="26"/><circle cx="644" cy="218" r="27"/><circle cx="674" cy="226" r="25"/><circle cx="698" cy="244" r="22"/><circle cx="568" cy="262" r="18"/><circle cx="708" cy="270" r="16"/>
+      <path d="M572 250 Q600 270 618 244 Q640 268 664 246 Q684 266 706 252 L700 236 L576 236Z"/>
+    </g>
+    <g fill="#6b4334" opacity=".6"><circle cx="606" cy="214" r="6"/><circle cx="650" cy="208" r="7"/><circle cx="684" cy="220" r="5"/></g>
+    <!-- thumbs up -->
+    <g transform="translate(780 330) rotate(-8)">
+      <path d="M-46 92 Q-58 40 -30 24 L20 20 Q40 30 30 96Z" fill="#f8f4ee" stroke="#ddd3c6" stroke-width="3"/>
+      <rect x="-30" y="-14" width="58" height="50" rx="18" fill="url(#skinB)"/>
+      <path d="M-10 -12 Q-14 -58 4 -62 Q18 -62 14 -14Z" fill="url(#skinB)"/>
+      <g stroke="#c98d68" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-26 2 h40"/><path d="M-26 16 h40"/></g>
+    </g>
+  </g>
+
+  <!-- HER (front, nearer the window) -->
+  <g id="her">
+    <!-- shoulders / sweater -->
+    <path d="M290 470 Q300 398 380 380 L470 378 Q546 392 558 470Z" fill="#fbf7f1"/>
+    <path d="M330 470 Q340 430 380 420" stroke="#e5ddd2" stroke-width="4" fill="none"/>
+    <!-- hijab around face -->
+    <path d="M300 300 Q296 178 420 166 Q548 168 548 300 Q560 372 500 410 Q420 448 344 408 Q296 376 300 300Z" fill="url(#hij)"/>
+    <path d="M338 404 Q420 440 500 406 Q520 396 528 380 Q536 430 470 446 Q400 458 340 430Z" fill="#7aa1b4"/>
+    <!-- face -->
+    <path d="M338 296 Q338 214 424 210 Q510 214 510 296 Q508 372 424 390 Q340 372 338 296Z" fill="url(#skinG)"/>
+    <path d="M330 250 Q350 190 424 186 Q500 190 518 250 Q480 214 424 214 Q368 214 330 250Z" fill="#c7dde6"/>
+    <ellipse cx="370" cy="318" rx="24" ry="13" fill="url(#blush)"/><ellipse cx="478" cy="318" rx="24" ry="13" fill="url(#blush)"/>
+    <!-- happy closed eyes with lashes -->
+    <g fill="none" stroke="#3a1a1c" stroke-width="6.5" stroke-linecap="round">
+      <path d="M362 292 q22-24 44 0"/><path d="M442 292 q22-24 44 0"/>
+    </g>
+    <g stroke="#3a1a1c" stroke-width="4" stroke-linecap="round"><path d="M362 292 l-8 -6"/><path d="M486 292 l8 -6"/></g>
+    <g fill="none" stroke="#6b3a2e" stroke-width="4" stroke-linecap="round"><path d="M360 262 q22-10 44-2"/><path d="M444 260 q22-8 44 2"/></g>
+    <!-- laughing mouth -->
+    <path d="M396 330 Q424 330 452 330 Q448 366 424 368 Q400 366 396 330Z" fill="#8c1a2c"/>
+    <path d="M406 352 Q424 344 442 352 Q436 366 424 366 Q412 366 406 352Z" fill="#ff8fa2"/>
+    <path d="M398 330 h52 v6 q-26 5-52 0z" fill="#fff"/>
+    <!-- nose -->
+    <path d="M422 312 q4 4 8 0" stroke="#e7a78e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- hijab pin -->
+    <circle cx="508" cy="380" r="7" fill="url(#gold)"/>
+    <!-- arm resting on the door, waving -->
+    <path d="M180 478 Q200 430 262 424 L330 440 Q336 470 320 482Z" fill="#fbf7f1" stroke="#e5ddd2" stroke-width="3"/>
+    <g transform="translate(196 404) rotate(-18)">
+      <rect x="-26" y="-6" width="50" height="52" rx="20" fill="url(#skinG)"/>
+      <rect x="-24" y="-40" width="11" height="40" rx="6" fill="url(#skinG)"/><rect x="-11" y="-48" width="11" height="48" rx="6" fill="url(#skinG)"/><rect x="2" y="-46" width="11" height="46" rx="6" fill="url(#skinG)"/><rect x="14" y="-36" width="10" height="36" rx="5" fill="url(#skinG)"/>
+      <rect x="-40" y="10" width="20" height="11" rx="6" fill="url(#skinG)" transform="rotate(-30 -30 15)"/>
+      <circle cx="7" cy="-2" r="4.5" fill="url(#gold)"/>
+    </g>
+  </g>
+
+  <!-- door details over arms -->
+  <path d="M150 478 Q500 462 880 478 L880 492 Q500 476 150 492Z" fill="#6e0718" opacity=".55"/>
+  <path d="M150 474 Q500 458 880 474" stroke="url(#gold)" stroke-width="5" fill="none"/>
+  <rect x="610" y="520" width="90" height="14" rx="7" fill="url(#gold)"/>
+  <!-- mirror -->
+  <g transform="translate(128 420)"><path d="M0 0 Q-60 -6 -70 26 Q-64 58 -6 52 Q14 40 12 18Z" fill="url(#body)"/><path d="M-60 30 Q-52 10 -14 12" stroke="#ff8a9e" stroke-width="4" fill="none" opacity=".7"/></g>
+  <!-- wheel -->
+  <g transform="translate(760 690)">
+    <circle r="112" fill="#2a1418"/><circle r="104" fill="#1b0c10"/><circle r="70" fill="url(#gold)"/><circle r="58" fill="#3a1a20"/>
+    <g fill="url(#gold)"><rect x="-7" y="-60" width="14" height="60" rx="5"/><rect x="-7" y="-60" width="14" height="60" rx="5" transform="rotate(72)"/><rect x="-7" y="-60" width="14" height="60" rx="5" transform="rotate(144)"/><rect x="-7" y="-60" width="14" height="60" rx="5" transform="rotate(216)"/><rect x="-7" y="-60" width="14" height="60" rx="5" transform="rotate(288)"/></g>
+    <circle r="14" fill="url(#gold)"/>
+  </g>
+  <path d="M630 690 Q640 560 760 556 Q880 560 892 690" fill="none" stroke="#7a0820" stroke-width="14"/>
+  <!-- front wheel -->
+  <g transform="translate(150 700)"><circle r="104" fill="#2a1418"/><circle r="96" fill="#1b0c10"/><circle r="64" fill="url(#gold)"/><circle r="53" fill="#3a1a20"/><g fill="url(#gold)"><rect x="-6" y="-55" width="12" height="55" rx="5"/><rect x="-6" y="-55" width="12" height="55" rx="5" transform="rotate(72)"/><rect x="-6" y="-55" width="12" height="55" rx="5" transform="rotate(144)"/><rect x="-6" y="-55" width="12" height="55" rx="5" transform="rotate(216)"/><rect x="-6" y="-55" width="12" height="55" rx="5" transform="rotate(288)"/></g><circle r="13" fill="url(#gold)"/></g>
+  <path d="M30 700 Q40 586 150 582 Q262 586 272 700" fill="none" stroke="#7a0820" stroke-width="14"/>
+  <!-- hearts and sparkles in the wind -->
+  <g fill="#ff4f73"><use href="#heart" x="820" y="120" width="40" height="40"/><use href="#heart" x="884" y="70" width="26" height="26" opacity=".8"/><use href="#heart" x="760" y="60" width="30" height="30" opacity=".9"/></g>
+  <g fill="#fff"><use href="#heart" x="936" y="150" width="22" height="22" opacity=".9"/></g>
+  <g fill="#fff6d8"><path d="M520 120 l6 18 l18 6 l-18 6 l-6 18 l-6 -18 l-18 -6 l18 -6z"/><path d="M250 160 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z"/><path d="M960 330 l4 12 l12 4 l-12 4 l-4 12 l-4 -12 l-12 -4 l12 -4z"/></g>
+  <g fill="#ffd0dc" opacity=".9"><ellipse cx="900" cy="440" rx="9" ry="5" transform="rotate(30 900 440)"/><ellipse cx="960" cy="230" rx="8" ry="4" transform="rotate(-20 960 230)"/><ellipse cx="60" cy="350" rx="8" ry="4" transform="rotate(40 60 350)"/></g>
+</svg>

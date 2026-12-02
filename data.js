@@ -1,0 +1,99 @@
+// Kolchi li tqder tbddel mn hna: klam, tsawer, oghniyat
+export const LOCKED = false; // true = mesdouda 7ta l OPEN_DATE
+export const OPEN_DATE = new Date(2026, 11, 20, 0, 0, 0);
+export const TOTAL_KM = 9000;
+
+export const INTRO = [
+  "20.12.2024.\nMn dak nhar kolchi tbddel.",
+  "Ana f Chine.\nNti f Talyan.",
+  "9 000 km binatna.",
+  "Lyoum kankemlo 2 ans.\nW lyoum nti li ghatsougi.",
+  "Sougi biya 7ta nwsel l 3endek.",
+];
+
+export const COLORS = [
+  { n: "7mer", c: 0xb00a22 }, { n: "beige", c: 0xd9c19a }, { n: "k7el", c: 0x0c0c10 }, { n: "ghoz", c: 0xf08db4 }, { n: "zre9", c: 0x1c4fb8 },
+];
+
+// l alwan li katbghi Samia: k7el + 7mer, beige, zre9, ghoz
+export const REGIONS = [
+  { name: "Chine", title: "Lil w fwanes 7mer", top: 0x0a0514, mid: 0x3a0a20, hor: 0xa81e3a, ground: 0x2a1018, neon: 0xff4d6a, sun: 0xffb0a0, amb: 0xa86a78, moon: 0xffe0d0, petal: 0xff9db8,
+    photos: [["p01", "Lila 9bel l bdya 🖤"], ["p02", "Lil kaydwi bik"], ["p03", "7mer… lon dyalek ❤️"], ["p04", "Wa9fa b7al mlika 👑"]],
+    signs: ["Hyati", "Kbida dyali", "Amorti", "Ro7y"] },
+  { name: "Triq l7arir", title: "Remla d dhab", top: 0x2a1c44, mid: 0x9a5a52, hor: 0xf6c084, ground: 0xa87c4a, neon: 0xffc766, sun: 0xffd8a0, amb: 0xb08a78, moon: 0xfff1cf, petal: 0xffd890,
+    photos: [["p05", "Chems kat3ref smitek ☀️"], ["p06", "Nti katchoufi sma, w ana kanchouf fik"], ["p07", "Hadi li katsoug bina daba 🚗"]],
+    signs: ["Ktkoti", "Lghzala dyali", "Molat 9lbi"] },
+  { name: "Istanbul", title: "B7er zre9", top: 0x040a20, mid: 0x123068, hor: 0x4a98d8, ground: 0x103258, neon: 0x6ab8ff, sun: 0xc4deff, amb: 0x5c80b0, moon: 0xeaf4ff, petal: 0xdcecff,
+    photos: [["p08", "Zre9 b7al b7er 💙"], ["p09", "Chofa wa7da mnk w tl3et chems"], ["p10", "Sma dayra b lon dyalek"], ["p11", "N°01 f 9lbi, dima 🏆"]],
+    signs: ["Molat 3a9li", "Molatti ana", "Mlika dyali", "Fnikichti"] },
+  { name: "Talyan", title: "Fjer ghoz", top: 0x5a6cb8, mid: 0xe09cbe, hor: 0xffdcc4, ground: 0x7a9060, neon: 0xff8fb8, sun: 0xffe8d0, amb: 0xc8a4b4, moon: 0xfff3e0, petal: 0xffa8c8,
+    photos: [["p12", "Rayon ghoz? Daroh lik 💄"], ["p13", "Khwatem dhab, w d7ka dhab 💍"], ["p14", "Lmraya m7doda, 7it katchoufk"]],
+    signs: ["Hbubti", "Sbab far7ti", "Molat dahkti"] },
+];
+
+export const PLATES = ["HYATI", "KBIDA", "AMORTI", "RO7Y", "KTKOTI", "LGHZALA", "MLIKA", "HBUBTI"];
+
+const MSG1 = "Hmdd tanaaa rabii la9anii bikkk o 3awednii bik 7intach bsahh nta wa7ed linsane 3amernii cheftt bhallo nta wa7ed l2ibsaann li 3rafttt bsahhh katbghini n9darr ntsenaa mn kolxii imchi o ykhalini ilaaa nta hhh wellah b7alaaa rabi seftk lia kif chi malakk o la9akk biaa fi nfs lwa9tt bax i3awedna 2 machi a ana yarpiii isayb liaa o ysayeb likkk inshaaalah o yjme43 binatna chi nharr o ykhalik lia";
+const MSG2 = "Hahahahahahah 3rafti a7san hajaaaa trat fi had denyaaa wellah ta hia rabi la9ani bik kan7ess bih b7alaa rabi 3awedni 3la che7al mn haja kant khassani 🥺😢❤️ wellah kantmenaaa matrach chi haja li at3akes kolxi o yarpiii tyesser fi kolzi";
+
+// klam dyal Amine, kif ma ktbo
+export const STOPS = [
+  { sign: "Mahatta 1", song: 0, t: "Awel message ktbtih lya mn 9lbk", msg: MSG1, seal: "#b00a22",
+    txt: ["fhad nhar 7siit bi wa7d far7a o wahd lhb kbiir 3tytih lya o wa7d amal fi lhayat", "7siit bik 9riba lya bzzf o ktbghini bzzzf o bgha lya l5iir o bgha tkoni a m3aya o bli ana li 3dk o dyrani kolchi fhyatk", "hdchi li 5lani nziid nt9atl 3la wdk o 3la wd mosta9blna o 3la wd yji nhaar li ndiik fih o n9d bi klmti"] },
+  { sign: "Mahatta 2", song: 1, t: "Awel message ktbtih lya fi TikTok li attr fya bzzzf", msg: MSG2, seal: "#c98f3a",
+    txt: ["fi had nhar ahyati kn ty7 lya moral bzaaaf o bsbak 7siit bi far7a o tl3 lya moral", "o zdt bghyt ktr o ktr 7iit ktfkri lina bjoj o 3tytini hdra li knt 5asani"] },
+  { sign: "Mahatta 3", song: 2, t: "Awl tswira tsawrnaha m3a b3dytna", img: "s3", seal: "#2f66b5",
+    txt: ["Had tswira kat3ni lia bzaf a kbida dyli 7iit fi nhar li 9blo 3tytini dik snsla li mn9drch nhydha hyati kmla li a3z ma amlk o aghla haja 3ndi", "o knt dik dahka dyalk hya a7sn dahka chft fi hyati 7it kny far7a f 3inik ktban", "o kna lbsiin bjoj lon lbyad o blama nkono mtaf9in ❤️"] },
+  { sign: "Mahatta 4", song: 0, t: "Aktr photo kdahkni o kt3jbni", seal: "#e0719c",
+    txt: ["aktr photo kdahkni o kt3jbni 7iit saybnaha bjoj o dhkna 3liha", "hna kna gdam fi sawy3 o kna chfna reel fih zoj dyrin hdo o golna aji nsyboha ta hna", "o kna fr7anin bzzzf 😂❤️"] },
+];
+
+export const LETTER = [
+  "Ana fr7aaan bzzzzf, o knhmd lah o knchkro rbi la9ani bik o 3awdni bik.",
+  "7iit bs7 nti wa7d insana 3mri chft f7alk, 7iit nti wa7d insana li 3rft bs7 ktbghini o kntsna mn kolchi ymchi y5lini ila nti.",
+  "O rbi sayftk lya, o zra3 lhb binatna li kbiir, o 3awdna bjoj.",
+  "3rfti a7sn haja trat lya fi hyati? Hya rbi la9ani bik o 3awdni 3la ch7aal mn haja n9sani.",
+  "O fi hd 2 ans 3rft m3ak kolchi, o 3tytini kolchi gaa3 man9sni o 5asni, o 3awdtini b kolchi.",
+  "5liti dak tarf li n9sni y3mar, o ml2ti gaa3 lfaraghat f hyati.",
+  "Chokran lk 3la had 2 ans, o 3la had lhob lkbiir a hyati ❤️",
+];
+
+// Extraits rasmiyin dyal Apple Music (bla téléchargement)
+const AP = "https://audio-ssl.itunes.apple.com/itunes-assets/";
+export const RADIO = [
+  { yt: "GEucCNFsr84", t: "Ya Helou", a: "Adam", src: AP + "AudioPreview211/v4/86/ea/6b/86ea6b59-f655-476d-4e17-9e1568ae5e6a/mzaf_11286463006796393482.plus.aac.p.m4a", id: 1825674152, c: "it", url: "https://music.apple.com/it/album/ya-helou/1825674151?i=1825674152" },
+  { yt: "zSW1FiWufpo", t: "60 Dqiqa Haiah", a: "Assala", src: AP + "AudioPreview211/v4/41/43/92/414392dc-96bb-13d3-f485-1feba72e27c8/mzaf_14807652173041138310.plus.aac.p.m4a", id: 1838474806, c: "sa", url: "https://music.apple.com/sa/song/1838474806" },
+  { yt: "LsyviHWrNB4", t: "خطية", a: "Bessan Ismail × Fouad Jned", src: AP + "AudioPreview211/v4/2c/0e/de/2c0edecc-f1a6-9975-f9ce-7cabac85d50a/mzaf_16704427812202515355.plus.aac.p.m4a", id: 1812984678, c: "it", url: "https://music.apple.com/it/album/1812984669?i=1812984678" },
+];
+
+export const GIFTS = [
+  ["💸", "Flos! Hhh l9iti li kay3ejbk"], ["🌸", "Ri7a jdida, w ba9i ri7tek hiya a7sen"], ["💄", "Makiyage? Nti zwina bla bih"],
+  ["🧴", "Crème l yeddin li kanbghi nchedd"], ["💍", "Dhab! Hada howa l asas"], ["👜", "Sac jdid, 3la 7sabi"],
+];
+export const BUMPS = ["Hhhh b chwiya 3la tomobila!", "Hadak ma chafekch, nti li zerbana 😂", "Assurance 3la 7sabi, kemmli", "Chkoun 3tak l permis? 😂"];
+
+// Rissala mn Samia: katwsel l tilifoun dyal Amine (app ntfy, abonné l had topic)
+export const NOTIFY = "https://ntfy.sh/triq-lik-d3ae8d307753c57c";
+export const PERMIS = { title: "Permis dyal 9elbi", rows: [["Smiya", "Samia"], ["Chkoun hiya", "Mlika dyali"], ["Mn nhar", "20.12.2024"], ["Salya nhar", "Ma kaynach"], ["Tomobila", "BMW {car}"], ["Triq", "9 000 km, kamlin"], ["Dhab", "{gold} ♥"]], foot: "Sal7 f ga3 l'9loub… la, ghir f 9elbi.", corner: "2 ans · 20.12.2026" };
+export const UI = {};
+export let SIGNOFF = "Kanbghik bzaf";
+export const PARTY = { hint: "Kol tapi = ch-har dyalna.\nTapi 3la sma 24 mra", title: "Kmelna 2 ans a hyati", sub: "730 nhar m3a ba3dyatna, w ba9i l3omr kaml inchallah ❤️" };
+
+// klam li ktebti f page d ktaba (content.json) kayjwwez had li fo9
+try {
+  const r = await fetch(new URL("content.json", import.meta.url), { cache: "no-cache" });
+  if (r.ok) {
+    const c = await r.json(), paras = (t) => String(t).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean), str = (x) => typeof x === "string";
+    if (c.captions) REGIONS.forEach((R) => R.photos.forEach((p) => { if (str(c.captions[p[0]])) p[1] = c.captions[p[0]].trim(); }));
+    if (Array.isArray(c.signs)) REGIONS.forEach((R, i) => { if (Array.isArray(c.signs[i])) R.signs = c.signs[i].map((s) => String(s).trim()); });
+    if (Array.isArray(c.stops)) STOPS.forEach((S, i) => { const n = c.stops[i]; if (!n) return; if (str(n.t)) S.t = n.t.trim(); if (str(n.date)) S.date = n.date.trim(); if (str(n.msg)) S.msg = n.msg.trim(); if (str(n.txt)) S.txt = paras(n.txt); });
+    if (str(c.letter)) LETTER.splice(0, LETTER.length, ...paras(c.letter));
+    if (Array.isArray(c.intro)) { const l = c.intro.map((s) => String(s).trim()).filter(Boolean); if (l.length) INTRO.splice(0, INTRO.length, ...l); }
+    if (c.party) for (const k of ["hint", "title", "sub"]) if (str(c.party[k])) PARTY[k] = c.party[k].trim();
+    if (c.permis) { if (str(c.permis.title)) PERMIS.title = c.permis.title; if (str(c.permis.foot)) PERMIS.foot = c.permis.foot; if (str(c.permis.corner)) PERMIS.corner = c.permis.corner; if (Array.isArray(c.permis.rows)) PERMIS.rows = c.permis.rows.filter((r) => Array.isArray(r) && r.length === 2).map((r) => r.map(String)); }
+    if (Array.isArray(c.gifts)) c.gifts.forEach((x, i) => { if (Array.isArray(x) && GIFTS[i]) GIFTS[i] = [String(x[0]), String(x[1])]; });
+    if (Array.isArray(c.bumps) && c.bumps.length) BUMPS.splice(0, BUMPS.length, ...c.bumps.map(String));
+    if (c.ui && typeof c.ui === "object") Object.assign(UI, c.ui);
+    if (str(c.signoff)) SIGNOFF = c.signoff.trim();
+  }
+} catch (e) { /* bla content.json: klam l3adi */ }
