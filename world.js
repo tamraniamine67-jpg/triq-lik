@@ -1,4 +1,4 @@
-import { REGIONS } from "./data.js?v=41";
+import { REGIONS } from "./data.js?v=45";
 
 let T; // three
 export const W = { items: [], x: 0, dist: 0, dead: [] };
@@ -42,7 +42,7 @@ function cv(w, h, fn) { const c = document.createElement("canvas"); c.width = w;
 function glowTex() { return cv(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.25, "rgba(255,255,255,.45)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }); }
 
 function petalTex() { return cv(64, 64, (x) => { x.translate(32, 32); x.rotate(.6); const g = x.createLinearGradient(-20, -20, 20, 24); g.addColorStop(0, "#ffffff"); g.addColorStop(1, "#d9d2d4"); x.fillStyle = g; x.beginPath(); x.moveTo(0, 26); x.bezierCurveTo(-26, 10, -20, -22, -3, -26); x.quadraticCurveTo(0, -20, 3, -26); x.bezierCurveTo(20, -22, 26, 10, 0, 26); x.fill(); }); }
-let petals, petalV = [], post, bow, bowFly = 0;
+let snow, snowV = [], petals, petalV = [], post, bow, bowFly = 0;
 let scene, cam, rend, sky, stars, moon, halo, road, roadTex, ground, groundTex, hemi, sunL, lampG, postG, env, glow, vmat, emat, dustPts, car, wheels = [], plateTex, plateCtx, paint, beams, under, tail = [], heartGeo, goldMat, protos, glowMatCache = {}, arrivalBurst;
 const cur = {}, tgt = {};
 const KEYS = ["top", "mid", "hor", "ground", "neon", "sun", "amb", "moon", "petal"];
@@ -148,7 +148,15 @@ function buildPetals() {
   const n = 110, p = []; for (let i = 0; i < n; i++) { p.push(rnd(-18, 18), rnd(0, 14), rnd(-70, 1)); petalV.push(rnd(.5, 1.4), rnd(0, 6.28)); }
   petals = new T.Points(new T.BufferGeometry().setAttribute("position", new T.Float32BufferAttribute(p, 3)), B(new T.PointsMaterial({ map: petalTex(), color: 0xffffff, size: .36, transparent: true, opacity: .7, alphaTest: .15, depthWrite: false })));
   petals.frustumCulled = false; scene.add(petals);
+  // tlj f Istanbul
+  const sn = [], st = cv(32, 32, (x) => { const g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.45, "rgba(255,255,255,.8)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 32, 32); });
+  for (let i = 0; i < 420; i++) { sn.push(rnd(-22, 22), rnd(0, 16), rnd(-80, 2)); snowV.push(rnd(.6, 1.3), rnd(0, 6.28)); }
+  snow = new T.Points(new T.BufferGeometry().setAttribute("position", new T.Float32BufferAttribute(sn, 3)), B(new T.PointsMaterial({ map: st, color: 0xffffff, size: .22, transparent: true, opacity: 0, depthWrite: false })));
+  snow.frustumCulled = false; snow.visible = false; scene.add(snow);
 }
+const _v = { x: 0, y: 0 };
+W.toScreen = (o) => { if (!o || !cam) return null; const p = (o.getWorldPosition ? o.getWorldPosition(new T.Vector3()) : o.clone()).project(cam); const r = rend.domElement.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height, on: p.z < 1 }; };
+W.moonScreen = () => W.toScreen(moon); W.carScreen = () => W.toScreen(car);
 
 /* ---------- soft bloom (copies the frame, blurs the bright parts, adds them back) ---------- */
 function initPost() {
@@ -522,6 +530,8 @@ export function update(dt, { speed, x, mode, turbo }) {
   if (W.items.some((i) => i.gone)) W.items = W.items.filter((i) => !i.gone);
   if (mode !== "garage") {
     sAcc += d; while (sAcc > 15) { sAcc -= 15; spawnScenery(-D); }
+    { const want = W.region === 2 ? 1 : 0, m = snow.material; m.opacity += (want * .9 - m.opacity) * Math.min(1, dt * .8); snow.visible = m.opacity > .02;
+      if (snow.visible) { const a = snow.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const v = snowV[i * 2], ph = snowV[i * 2 + 1]; let y = a.getY(i) - v * dt * 1.6, z = a.getZ(i) + d * .95, x = a.getX(i) + Math.sin(time * .9 + ph) * dt * .7; if (y < 0) y += 16; if (z > 2) { z -= 82; x = rnd(-22, 22); } a.setXYZ(i, x, y, z); } a.needsUpdate = true; } }
     if (W.region === 2) { spanAcc += d; if (spanAcc > 95) { spanAcc = 0; addProto(protos[2].span, 0, -D); } }
   }
   if (arrivalBurst) { const b = arrivalBurst, a = b.pts.geometry.attributes.position; b.t += dt; for (let i = 0; i < a.count; i++) { a.setXYZ(i, a.getX(i) + b.v[i * 3] * dt, a.getY(i) + (b.v[i * 3 + 1] - b.t * 2.5) * dt, a.getZ(i) + b.v[i * 3 + 2] * dt); } a.needsUpdate = true; b.pts.material.opacity = Math.max(0, 1 - b.t / 2.6); if (b.t > 2.6) { scene.remove(b.pts); arrivalBurst = null; } }

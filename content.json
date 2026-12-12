@@ -170,5 +170,38 @@
     "p-again": "Sougi mra okhra",
     "t-cam": "Diri tswira",
     "t-gal": "Khtari tswira"
-  }
+  },
+  "coupons": [
+    "Bon l 3cha romantique f Talyan mli nji 🍝",
+    "Bon l nhar kaml dyal shopping, w dhab 9bel kolchi 💛",
+    "Bon l parfum li bghiti, bla ma tsawli 3la taman 🌸",
+    "Bon l call twil bla ma ngoul \"safi ghadi nn3es\" 📞",
+    "Bon: nti li katkhtari l film, w ana ma ntkellemch 🎬",
+    "Bon l \"sma7 lia\": nti dima 3endek l7a9 😌"
+  ],
+  "letter27": "Ila kunti kat9ray had l bra, ra kmelna 3 snin m3a ba3dyatna.\n\nW ana ba9i kanbghik kter mn lbare7… w ghadi nb9a nbghik kter mn lyoum.",
+  "hunt": "",
+  "eggs": {
+    "moon": "Hta l9mar kaychouf fik w kaygoul: \"Amine kaybghik bzaf\" 🌙",
+    "car": "L9iti lbra li mkhbbya! Kont 3aref belli nti fdoliya 😂\n\nKanbghik f kol km, w f kol d9i9a, w f kol tapi."
+  },
+  "cgifts": [
+    [
+      "🪭",
+      "Mrawa7a mn Chine, hdiya mn 3endi l 3endek"
+    ],
+    [
+      "🪔",
+      "Ri7at l3oud mn Triq l7arir, b7al ri7tek"
+    ],
+    [
+      "🍬",
+      "L7alwa turkiya mn Istanbul, walakin nti a7la"
+    ],
+    [
+      "🍨",
+      "Gelato mn Talyan… nakloh bjoj inchallah"
+    ]
+  ],
+  "signature": ""
 }

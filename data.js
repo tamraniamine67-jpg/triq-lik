@@ -80,6 +80,26 @@ export const UI = {};
 export let SIGNOFF = "Kanbghik bzaf";
 export const PARTY = { hint: "Kol tapi = ch-har dyalna.\nTapi 3la sma 24 mra", title: "Kmelna 2 ans a hyati", sub: "730 nhar m3a ba3dyatna, w ba9i l3omr kaml inchallah ❤️" };
 
+// bonat dyalha: kol wa7ed tkhllso mra wa7da (katwsel l Amine)
+export const COUPONS = [
+  "Bon l 3cha romantique f Talyan mli nji 🍝",
+  "Bon l nhar kaml dyal shopping, w dhab 9bel kolchi 💛",
+  "Bon l parfum li bghiti, bla ma tsawli 3la taman 🌸",
+  "Bon l call twil bla ma ngoul \"safi ghadi nn3es\" 📞",
+  "Bon: nti li katkhtari l film, w ana ma ntkellemch 🎬",
+  "Bon l \"sma7 lia\": nti dima 3endek l7a9 😌",
+];
+// bra mesdouda 7ta 20.12.2027
+export const LETTER27 = ["Ila kunti kat9ray had l bra, ra kmelna 3 snin m3a ba3dyatna.", "W ana ba9i kanbghik kter mn lbare7… w ghadi nb9a nbghik kter mn lyoum."];
+// lcadeau l7a9i9i fin mkhbbi (khawi = ma kayban walou)
+export let HUNT = "";
+// tsawer mkhbbyin f triq
+export const EGGS = { moon: "Hta l9mar kaychouf fik w kaygoul: \"Amine kaybghik bzaf\" 🌙", car: ["Bra mkhbbya 💌", "L9iti lbra li mkhbbya! Kont 3aref belli nti fdoliya 😂", "Kanbghik f kol km, w f kol d9i9a, w f kol tapi."] };
+// hdiya mn kol blad
+export const CGIFTS = [["🪭", "Mrawa7a mn Chine, hdiya mn 3endi l 3endek"], ["🪔", "Ri7at l3oud mn Triq l7arir, b7al ri7tek"], ["🍬", "L7alwa turkiya mn Istanbul, walakin nti a7la"], ["🍨", "Gelato mn Talyan… nakloh bjoj inchallah"]];
+// tswira dyal tawqi3 (img/signature.png) — khawi = "Amine" b lkhat
+export let SIGN_IMG = "";
+
 // klam li ktebti f page d ktaba (content.json) kayjwwez had li fo9
 try {
   const r = await fetch(new URL("content.json", import.meta.url), { cache: "no-cache" });
@@ -96,5 +116,11 @@ try {
     if (Array.isArray(c.bumps) && c.bumps.length) BUMPS.splice(0, BUMPS.length, ...c.bumps.map(String));
     if (c.ui && typeof c.ui === "object") Object.assign(UI, c.ui);
     if (str(c.signoff)) SIGNOFF = c.signoff.trim();
+    if (Array.isArray(c.coupons)) { const l = c.coupons.map((x) => String(x).trim()).filter(Boolean); COUPONS.splice(0, COUPONS.length, ...l); }
+    if (str(c.letter27) && c.letter27.trim()) LETTER27.splice(0, LETTER27.length, ...paras(c.letter27));
+    if (str(c.hunt)) HUNT = c.hunt.trim();
+    if (c.eggs) { if (str(c.eggs.moon)) EGGS.moon = c.eggs.moon.trim(); if (str(c.eggs.car) && c.eggs.car.trim()) EGGS.car = [EGGS.car[0], ...paras(c.eggs.car)]; }
+    if (Array.isArray(c.cgifts)) c.cgifts.forEach((x, i) => { if (Array.isArray(x) && CGIFTS[i]) CGIFTS[i] = [String(x[0]), String(x[1])]; });
+    if (str(c.signature)) SIGN_IMG = c.signature.trim();
   }
 } catch (e) { /* bla content.json: klam l3adi */ }

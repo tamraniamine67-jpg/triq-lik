@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&family=Parisienne&display=swap">
-  <link rel="stylesheet" href="app.css?v=41">
+  <link rel="stylesheet" href="app.css?v=45">
 </head>
 <body data-screen="load">
 
@@ -74,6 +74,8 @@
 <div class="steer-hint" id="steer-hint"><span>◄</span> jerri sba3ek bach tsougi <span>►</span></div>
 
 <!-- DASHBOARD: the car screen plays our songs, whole -->
+<button class="horn" id="horn" aria-label="Klaxon"><b>♥</b><small>bip</small></button>
+<div class="egg" id="egg" hidden><div class="egg-card"><svg class="pr a"><use href="#rose"/></svg><p class="kick" id="egg-t"></p><div id="egg-b" class="paper-txt"></div><button class="cta red" id="egg-x">Kanbghik ♥</button></div></div>
 <div class="dash" id="dash">
   <div class="dash-in">
     <div class="screen" id="screen"><div id="yt"></div><img class="us-cover" id="us-cover" src="img/us.svg" alt="Khddem l'oghniya"><div class="art"><div class="vinyl" id="vinyl"><i></i></div><small id="art-t"></small></div><p class="tap-music" id="tap-music" hidden>tapi hna bach tbda l'oghniya ♪</p></div>
@@ -171,6 +173,11 @@
 </section>
 
 <!-- FINAL -->
+<section class="scr map" id="s-map">
+  <canvas id="map-cv" width="1080" height="1500" aria-label="Lkhrita d triq dyalna w l2r9am"></canvas>
+  <div class="row"><button class="txt" id="map-save">Sajjli had l kart</button><button class="cta red" id="map-next">Kmel… ba9i lik haja</button></div>
+</section>
+
 <section class="scr final" id="s-final">
   <canvas id="gold-cv" aria-hidden="true"></canvas>
   <div class="fin" id="fin-1"><p class="km0"><b>2</b> ans</p><p class="lead2">F triq jm3ti <b id="fin-gold">0</b> 9elb dyal dhab… chouf chno ghanssayb bihom.</p><button class="cta" id="fin-melt">Dewwbi dhab</button></div>
@@ -189,11 +196,15 @@
       <p class="kick" id="t-reply">Daba dorek… kteb lia</p>
       <textarea id="rp-t" rows="5" maxlength="2000" placeholder="Ay haja bghiti tgouliha lia…"></textarea>
       <div class="rp-pics" id="rp-pics"></div>
-      <div class="rp-add"><label class="pill">📷 <span id="t-cam">Diri tswira</span><input type="file" id="rp-cam" accept="image/*" capture="user" hidden></label><label class="pill">🖼️ <span id="t-gal">Khtari tswira</span><input type="file" id="rp-gal" accept="image/*" multiple hidden></label></div>
+      <div class="rp-add"><label class="pill">📷 <span id="t-cam">Diri tswira</span><input type="file" id="rp-cam" accept="image/*" capture="user" hidden></label><label class="pill">🖼️ <span id="t-gal">Khtari tswira</span><input type="file" id="rp-gal" accept="image/*" multiple hidden></label><label class="pill">✨ <span id="t-self">Selfie 2 ans</span><input type="file" id="rp-self" accept="image/*" capture="user" hidden></label><button type="button" class="pill" id="rp-mic">🎙️ <span id="t-mic">Sejjli sowtek</span></button></div>
+      <div class="rp-voice" id="rp-voice" hidden><audio id="rp-aud" controls playsinline></audio><button type="button" id="rp-vx" aria-label="7eydi sowt">✕</button></div>
       <button class="cta red" id="rp-send">Sifetha l Amine ♥</button>
       <p class="rp-st" id="rp-st" role="status"></p>
       <a class="txt" id="rp-wa" target="_blank" rel="noopener" hidden>Wla sifetha lih f WhatsApp</a>
     </div>
+    <div class="bons" id="bons"><p class="kick" id="t-bons">Bonat dyalek 🎟️</p><p class="sm" id="t-bons-s">Kol bon tkhllsih mra wa7da… tapi 3lih w ana ghanwsslni f l7in.</p><div class="bon-list" id="bon-list"></div></div>
+    <div class="hunt" id="hunt" hidden><p class="kick" id="t-hunt">Lcadeau l7a9i9i 🎁</p><button class="cta" id="hunt-go">Fin mkhbbi?</button><p class="hunt-t" id="hunt-t" hidden></p></div>
+    <div class="l27" id="l27"><p class="kick" id="t-l27">Bra l 20.12.2027 🔒</p><p class="sm" id="t-l27-s">Had lbra mesdouda… kat7ell nhar nkemlo 3 snin.</p><div class="l27-count" id="l27-count"></div><div class="l27-txt paper-txt" id="l27-txt" hidden></div></div>
     <figure class="us"><img src="img/us.svg" alt="Ana w nti f tomobila, katdhko"><figcaption id="t-us">Ana w nti… f triq dyalna, dima 🚗</figcaption></figure>
   </article>
   <div class="row"><button class="txt" id="p-album">Album d triq</button><button class="txt" id="p-again">Sougi mra okhra</button></div>
@@ -213,6 +224,6 @@
   <div class="bk-ctl"><button id="bk-prev" aria-label="Page li 9bel">‹</button><span id="bk-n"></span><button id="bk-next" aria-label="Page jaya">›</button></div>
 </section>
 
-<script type="module" src="game.js?v=41"></script>
+<script type="module" src="game.js?v=45"></script>
 </body>
 </html>

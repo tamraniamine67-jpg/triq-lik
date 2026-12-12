@@ -1,7 +1,8 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS } from "./data.js?v=41";
-import { initWorld, update, resize, ready, W } from "./world.js?v=41";
-import { startParty } from "./party.js?v=41";
-import { audio } from "./audio.js?v=41";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG } from "./data.js?v=45";
+import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=45";
+import { initWorld, update, resize, ready, W } from "./world.js?v=45";
+import { startParty } from "./party.js?v=45";
+import { audio } from "./audio.js?v=45";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -30,14 +31,14 @@ let peaks = null, voiceOn = false;
 
 /* ---------- boot ---------- */
 // klam sghir li tbddel f content.json
-for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id); if (!e || typeof t !== "string") continue; if (e.tagName === "TEXTAREA") e.placeholder = t; else e.textContent = t; }
+for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id); if (!e || typeof t !== "string" || !t.trim()) continue; if (e.tagName === "TEXTAREA") e.placeholder = t; else e.textContent = t; }
 
 (async function boot() {
   const bar = (p) => ($("load-fill").style.width = p + "%");
   try {
     bar(15);
     let three;
-    for (const u of ["https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"]) { try { three = await import(u); break; } catch (e) {} }
+    for (const u of ["./lib/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"]) { try { three = await import(u); break; } catch (e) {} }
     if (!three) throw new Error("three");
     bar(55);
     await Promise.race([document.fonts ? Promise.all(["600 40px Jost", "500 40px Jost", "600 40px 'Cormorant Garamond'", "40px Parisienne"].map((f) => document.fonts.load(f))).catch(() => {}) : 0, new Promise((r) => setTimeout(r, 3500))]);
@@ -64,6 +65,8 @@ function peek(v) {
   else if (k === "stop") { g.region = +n || 0; openStop(); $("env-wrap").classList.add("gone"); $("paper").classList.add("on"); }
   else if (k === "letter") letter();
   else if (k === "album") album();
+  else if (k === "map") mapScr();
+  else if (k === "egg") { W.setRegion(2, true); W.fill(); show("drive"); g.ev = []; setTimeout(egg, 400); }
   else if (k === "party") { party(); for (let i = 0; i < 24; i++) setTimeout(() => pty.launch(), 300 + i * 90); }
   else if (k === "sign") { W.setRegion(+n, true); W.fill(); show("drive"); g.ev = []; REGIONS[+n].signs.filter(Boolean).forEach((s, i) => W.sign(s, "9 000 km", 0, -46 - i * 42)); }
   else intro();
@@ -139,6 +142,7 @@ function startRegion(i, now, quiet) {
   for (let q = 210; q < L - 120; q += 300 + Math.random() * 60) { const gi = GIFTS[(i * 5 + Math.floor(q / 300)) % GIFTS.length], x = lanes[(Math.random() * 3) | 0]; add(q, (z) => W.gift(x, z, gi)); }
   for (let q = 340; q < L - 220; q += 150 + Math.random() * 90) { const x = lanes[(Math.random() * 3) | 0]; add(q, (z) => W.traffic(x, z)); }
   for (let m = 1; m <= 24; m++) { const q = m / 24 * 4 * L - i * L; if (q > 30 && q < L - 40 && m % 1 === 0) add(q, (z) => W.milestone(dateAt(m / 24), m % 2 ? 1 : -1, z)); }
+  if (CGIFTS[i]) add(Math.round(L * .55), (z) => W.gift(0, z, CGIFTS[i]));
   if (i === 0) add(95, (z) => W.gate("20.12.2024", z, R.neon));
   add(L, (z) => { W.gate(STOPS[i].sign, z, R.neon); W.place(i, z + 12, STOPS[i].img); });
   g.ev = ev.sort((a, b) => a[0] - b[0]);
@@ -159,9 +163,11 @@ function loop(t) {
   step(Math.min(.05, Math.max(0, raw)), raw);
 }
 function step(dt, raw = dt) {
+  if (g.paused) dt = 0;
   if (document.hidden && !TEST) return;
   const S = g.screen;
-  if (["lock", "letter", "permis", "party", "final", "load", "album"].includes(S)) return;
+  if (["lock", "letter", "permis", "party", "map", "final", "load", "album"].includes(S)) return;
+  if (S === "drive") store.play = (store.play || 0) + dt;
   if (S === "drive" || S === "voice") {
     if (raw < .25) { fpsN++; fpsT += raw; } if (fpsT > 2) { if (fpsN / fpsT < 46) W.lowRes(); fpsN = fpsT = 0; }
     drive(dt, S);
@@ -232,17 +238,31 @@ addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") keys.l = true; i
 addEventListener("keyup", (e) => { if (e.key === "ArrowLeft") keys.l = false; if (e.key === "ArrowRight") keys.r = false; });
 function turbo() { if (g.charge < 1 || g.turboT > 0 || g.screen !== "drive") return; g.charge = 0; g.turboT = 3.4; setCharge(); audio.rev(); buzz([20, 20, 60]); }
 $("turbo").onclick = turbo;
+// klaxon: bip bip w 9loub
+$("horn").onclick = () => { audio.horn(); buzz([30, 60, 30]); const c = W.carScreen ? W.carScreen() : null, x = c ? c.x : innerWidth / 2, y = c ? c.y - 30 : innerHeight * .6; for (let k = 0; k < 9; k++) { const h = document.createElement("i"); h.className = "fly-h"; h.textContent = "♥"; h.style.left = x + "px"; h.style.top = y + "px"; h.style.setProperty("--dx", (Math.random() - .5) * 220 + "px"); h.style.setProperty("--dy", -(90 + Math.random() * 160) + "px"); h.style.animationDelay = k * 40 + "ms"; h.style.fontSize = 16 + Math.random() * 18 + "px"; document.body.appendChild(h); setTimeout(() => h.remove(), 1800); } };
+// tsawer mkhbbyin: l9mar w 5 tapat 3la tomobila
+let carTaps = [], moonT = 0;
+$("gl").addEventListener("click", (e) => {
+  if (g.screen !== "drive" || !W.moonScreen) return;
+  const m = W.moonScreen(), c = W.carScreen(), now = performance.now();
+  if (m && m.on && Math.hypot(e.clientX - m.x, e.clientY - m.y) < 60 && now - moonT > 4000) { moonT = now; pop(EGGS.moon, 5200); buzz([10, 40, 10]); audio.coin(4); return; }
+  if (c && Math.hypot(e.clientX - c.x, e.clientY - c.y) < 90) { carTaps = carTaps.filter((t) => now - t < 3000); carTaps.push(now); if (carTaps.length >= 5) { carTaps = []; egg(); } }
+});
+function egg() {
+  const [t, ...ps] = EGGS.car; g.paused = true; $("egg-t").textContent = t; const b = $("egg-b"); b.innerHTML = ""; ps.forEach((x) => { const p = document.createElement("p"); p.textContent = x; b.appendChild(p); });
+  $("egg").hidden = false; audio.ring(); buzz([20, 40, 80]); $("egg-x").onclick = () => { $("egg").hidden = true; g.paused = false; };
+}
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("contextmenu", (e) => e.preventDefault());
 addEventListener("resize", () => resize(dashH()));
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) { audio.engineOff(); audio.music(false); radio.hold(); const v = $("vocal"); if (!v.paused) v.pause(); if (voiceOn) audio.pause(); }
+  if (document.hidden) { save(); audio.engineOff(); audio.music(false); radio.hold(); const v = $("vocal"); if (!v.paused) v.pause(); if (voiceOn) audio.pause(); }
   else { last = performance.now(); if (voiceOn) { audio.resume(); const v = $("vocal"); if (v.currentTime > 0 && !v.ended && v.paused) v.play().catch(() => ($("vo-tap").hidden = false)); } else radio.release(); }
 });
 
 /* ---------- radio: oghniyat kamlin f chacha dyal tomobila. Nti li katbddli, ma katbddel bo7dha.
    L player rasmi dyal YouTube (oghniya kamla). Ila ma khdemch, extrait rasmi dyal Apple Music. */
-const MUSIC = ["drive", "voice", "photo", "stop", "party", "final", "permis", "letter"];
+const MUSIC = ["drive", "voice", "photo", "stop", "party", "map", "final", "permis", "letter"];
 const MINI = ["drive", "voice", "photo"];
 let radioUp = false;
 const isMini = () => false; // tableau wa7ed sghir, dima nafs l9yas
@@ -351,7 +371,7 @@ const hideRadio = () => {};
 /* ---------- photo moment ---------- */
 let phItem = null;
 function openPhoto(it) {
-  phItem = it;
+  phItem = it; store.ph = [...new Set([...(store.ph || []), it.id])]; save();
   const k = PHOTOS.findIndex((p) => p[0] === it.id), f = $("flash");
   hideRadio(); px = null; $("nick").classList.remove("on"); $("title-card").classList.remove("on"); $("steer-hint").classList.remove("on");
   $("ph-img").src = `img/${it.id}.jpg`; $("ph-img").alt = PHOTOS[k][1]; $("ph-cap").textContent = PHOTOS[k][1]; $("ph-cap").hidden = !PHOTOS[k][1]; $("ph-cap").classList.toggle("long", PHOTOS[k][1].length > 60); $("s-photo").scrollTop = 0; $("ph-n").textContent = `Tswira ${k + 1} / ${PHOTOS.length}`;
@@ -414,7 +434,18 @@ function party() {
   $("pt-hint").textContent = PARTY.hint; $("pt-title").textContent = PARTY.title; $("pt-sub").textContent = PARTY.sub;
   if (pty) pty.stop();
   pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), onEnd: () => $("pt-go").click() });
-  $("pt-go").onclick = () => { final(); setTimeout(() => { pty && pty.stop(); pty = null; }, 700); };
+  $("pt-go").onclick = () => { mapScr(); setTimeout(() => { pty && pty.stop(); pty = null; }, 700); };
+}
+
+/* ---------- lkhrita d triq + l2r9am ---------- */
+let mapR = null;
+function mapScr() {
+  show("map"); store.region = 0; save();
+  const mins = Math.max(1, Math.round((store.play || 0) / 60)), ph = (store.ph || []).length || PHOTOS.length;
+  const stats = [["", "km dyal triq", 9000], ["", "nhar dyal l7ob", 730], ["", "ch-har", 24], ["", "♥ dhab jm3ti", g.gold], ["", "tsawer", `${Math.min(ph, PHOTOS.length)}/${PHOTOS.length}`], ["", "dkriyat", `${STOPS.length}/${STOPS.length}`], `${mins} d9i9a dyal triq m3a ba3dyatna`];
+  if (mapR) mapR.stop(); mapR = routeMap({ canvas: $("map-cv"), stats });
+  $("map-save").onclick = async () => { const b = await mapR.blob(); if (b) saveBlob(b, "triq-dyalna.jpg", "Triq dyalna 💞"); };
+  $("map-next").onclick = () => { final(); setTimeout(() => { mapR && mapR.stop(); mapR = null; }, 700); };
 }
 
 /* ---------- finale: gold becomes her name ---------- */
@@ -493,39 +524,47 @@ function final() {
 }
 
 /* ---------- letter ---------- */
+let letterN = 0;
 function letter() {
-  show("letter"); radio.letter();
-  const b = $("letter-body"); b.innerHTML = ""; $("s-letter").scrollTop = 0;
-  LETTER.forEach((t) => { const p = document.createElement("p"); p.textContent = t; b.appendChild(p); });
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { root: $("s-letter"), threshold: .3 });
-  [...b.children].forEach((p) => io.observe(p));
+  show("letter"); radio.letter(); const my = ++letterN, alive = () => g.screen === "letter" && letterN === my;
+  const sc = $("s-letter"); sc.scrollTop = 0; sc.classList.add("typing"); $("lt-sign").textContent = SIGNOFF; $("lt-sign").hidden = !SIGNOFF;
+  // tawqi3: tswira ila kayna, wla "Amine" b lkhat
+  const sg = sc.querySelector(".sg"); sg.classList.remove("write"); if (SIGN_IMG) sg.innerHTML = `<img src="${SIGN_IMG.replace(/"/g, "")}" alt="Amine">`;
+  typeLetter({ box: $("letter-body"), paras: LETTER, scroller: sc, isAlive: alive, onDone: () => { sc.classList.remove("typing"); sg.classList.add("write"); } });
   const box = $("rp-t"); box.value = store.reply || ""; box.oninput = () => { store.reply = box.value; save(); };
   // tsawer: mn camera wla mn tilifoun, katsghar 9bel ma tsifet
-  const pics = []; let sentPics = [];
+  const pics = []; let sentPics = [], voice = null;
   const shrink = (file) => new Promise((ok) => { const img = new Image(), u = URL.createObjectURL(file); img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement("canvas"); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k); cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); cv.toBlob((b) => ok(b || file), "image/jpeg", .86); }; img.onerror = () => { URL.revokeObjectURL(u); ok(file); }; img.src = u; });
-  const drawPics = () => { const box = $("rp-pics"); box.innerHTML = ""; pics.forEach((b, n) => { const d = document.createElement("div"); d.className = "rp-pic"; d.style.backgroundImage = `url(${b.url})`; const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("aria-label", "7eydi"); x.onclick = () => { URL.revokeObjectURL(b.url); pics.splice(n, 1); drawPics(); }; d.appendChild(x); box.appendChild(d); }); };
-  const addPics = async (e) => { const fs = [...e.target.files].slice(0, 6 - pics.length); e.target.value = ""; for (const f of fs) { const b = await shrink(f); b.url = URL.createObjectURL(b); pics.push(b); } drawPics(); if (fs.length) $("rp-st").textContent = ""; };
-  $("rp-cam").onchange = addPics; $("rp-gal").onchange = addPics;
+  const drawPics = () => { const box = $("rp-pics"); box.innerHTML = ""; pics.forEach((b, n) => { const d = document.createElement("div"); d.className = "rp-pic" + (b.framed ? " framed" : ""); d.style.backgroundImage = `url(${b.url})`; const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("aria-label", "7eydi"); x.onclick = () => { URL.revokeObjectURL(b.url); pics.splice(n, 1); drawPics(); }; d.appendChild(x); if (b.framed) { const sv = document.createElement("button"); sv.className = "sv"; sv.textContent = "⤓"; sv.setAttribute("aria-label", "Sajjli"); sv.onclick = () => saveBlob(b, "samia-2-ans.jpg"); d.appendChild(sv); } box.appendChild(d); }); };
+  const addPics = async (e, framed) => { const fs = [...e.target.files].slice(0, 6 - pics.length); e.target.value = ""; for (const f of fs) { const b = framed ? await frameSelfie(f) : await shrink(f); b.url = URL.createObjectURL(b); b.framed = framed; pics.push(b); } drawPics(); if (fs.length) $("rp-st").textContent = ""; };
+  $("rp-cam").onchange = (e) => addPics(e, false); $("rp-gal").onchange = (e) => addPics(e, false); $("rp-self").onchange = (e) => addPics(e, true);
+  // sowt
+  const setVoice = (b) => { if (voice) URL.revokeObjectURL(voice.url); voice = b; if (b) { b.url = URL.createObjectURL(b); $("rp-aud").src = b.url; } $("rp-voice").hidden = !b; };
+  $("rp-vx").onclick = () => setVoice(null);
+  recorder({ btn: $("rp-mic"), label: $("t-mic"), onBlob: (b) => { setVoice(b); $("rp-st").textContent = ""; }, onError: () => ($("rp-st").textContent = "Khassk t3tih l7a9 l micro bach tsejjli 🎙️") });
   $("rp-send").onclick = async () => {
-    const t = box.value.trim(); if (!t && !pics.length) { $("rp-st").textContent = "Kteb chi haja wla zidi tswira 9bel ✍️"; box.focus(); return; }
-    $("rp-send").disabled = true; $("rp-st").textContent = pics.length ? "Kantsifet tsawer…" : "Kantsifetha…";
-    const u = new URL(NOTIFY), topic = u.pathname.slice(1); let ok = true;
+    const t = box.value.trim(); if (!t && !pics.length && !voice) { $("rp-st").textContent = "Kteb chi haja, wla zidi tswira wla sowt 9bel ✍️"; box.focus(); return; }
+    $("rp-send").disabled = true; $("rp-st").textContent = pics.length || voice ? "Kantsifet…" : "Kantsifetha…";
+    const u = new URL(NOTIFY), topic = u.pathname.slice(1); let ok = true, msgUsed = false;
     try {
-      if (!pics.length) { const r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic, title: "Rissala mn Samia 💌", message: t, tags: ["love_letter"], priority: 4 }) }); ok = r.ok; }
+      if (!pics.length && !voice) { const r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic, title: "Rissala mn Samia 💌", message: t, tags: ["love_letter"], priority: 4 }) }); ok = r.ok; }
       for (let n = 0; n < pics.length; n++) {
-        const q = new URLSearchParams({ filename: `samia-${Date.now()}-${n + 1}.jpg`, title: pics.length > 1 ? `Tswira mn Samia 💌 (${n + 1}/${pics.length})` : "Tswira mn Samia 💌", tags: "camera_flash", priority: "4" });
-        if (n === 0 && t) q.set("message", t);
-        const r = await fetch(`${u.origin}/${topic}?${q}`, { method: "PUT", body: pics[n] }); if (!r.ok) ok = false;
+        try { await notifyFile(pics[n], `samia-${Date.now()}-${n + 1}.jpg`, pics.length > 1 ? `Tswira mn Samia 💌 (${n + 1}/${pics.length})` : "Tswira mn Samia 💌", !msgUsed && t ? t : ""); msgUsed = true; } catch (e) { ok = false; }
       }
+      if (voice) { const ext = /mp4|m4a|aac/.test(voice.type) ? "m4a" : "webm"; try { await notifyFile(voice, `samia-sowt-${Date.now()}.${ext}`, "Sowt mn Samia 🎙️", !msgUsed && t ? t : "", "microphone"); msgUsed = true; } catch (e) { ok = false; } }
       if (!ok) throw 0;
-      $("rp-st").textContent = "Wslat l Amine ♥ ghadi ychoufha daba"; sentPics = pics.splice(0); setTimeout(drawPics, 2500); store.sent = (store.sent || 0) + 1; save(); buzz([20, 40, 80]); audio.ring();
+      $("rp-st").textContent = "Wslat l Amine ♥ ghadi ychoufha daba"; sentPics = pics.splice(0); setTimeout(drawPics, 2500); setTimeout(() => setVoice(null), 2500); store.sent = (store.sent || 0) + 1; save(); buzz([20, 40, 80]); audio.ring();
     } catch (e) { $("rp-st").textContent = "Ma wslatch, chouf l'internet w 3awdi"; }
     $("rp-send").disabled = false; $("rp-wa").hidden = false;
     const files = (pics.length ? pics : sentPics).map((b, n) => new File([b], `samia-${n + 1}.jpg`, { type: "image/jpeg" }));
     $("rp-wa").href = "https://wa.me/?text=" + encodeURIComponent(t || "💌");
     $("rp-wa").onclick = (ev) => { if (files.length && navigator.canShare && navigator.canShare({ files })) { ev.preventDefault(); navigator.share({ files, text: t }).catch(() => {}); } };
   };
-  $("lt-sign").textContent = SIGNOFF; $("lt-sign").hidden = !SIGNOFF; $("p-album").onclick = album; $("p-again").onclick = again;
+  // bonat, lcadeau l7a9i9i, bra 2027
+  $("bons").hidden = !COUPONS.length; coupons({ list: $("bon-list"), items: COUPONS, store, save, buzz, ring: () => audio.ring() });
+  $("hunt").hidden = !HUNT; $("hunt-t").textContent = HUNT; $("hunt-t").hidden = true; $("hunt-go").hidden = false; $("hunt-go").onclick = () => { $("hunt-go").hidden = true; $("hunt-t").hidden = false; buzz([20, 40, 80]); audio.ring(); };
+  lockedLetter({ box: $("l27"), count: $("l27-count"), txt: $("l27-txt"), paras: LETTER27, open: location.hash.includes("open27"), isAlive: alive });
+  $("p-album").onclick = album; $("p-again").onclick = again;
 }
 
 /* ---------- driving licence ---------- */
@@ -585,4 +624,4 @@ function album() {
   $("al-x").onclick = () => show("letter");
 }
 
-if (TEST) window.__t = { g, W, step, show, party, voice, radio, get pty() { return pty; }, final, letter, permis, album, openStop, openPhoto, startRegion, go, run: (s) => { for (let i = 0; i < s * 30; i++) step(1 / 30); } };
+if (TEST) window.__t = { g, W, step, show, party, voice, radio, get pty() { return pty; }, final, letter, permis, album, mapScr, egg, openStop, openPhoto, startRegion, go, run: (s) => { for (let i = 0; i < s * 30; i++) step(1 / 30); } };
