@@ -97,6 +97,13 @@ export let HUNT = "";
 export const EGGS = { moon: "Hta l9mar kaychouf fik w kaygoul: \"Amine kaybghik bzaf\" 🌙", car: ["Bra mkhbbya 💌", "L9iti lbra li mkhbbya! Kont 3aref belli nti fdoliya 😂", "Kanbghik f kol km, w f kol d9i9a, w f kol tapi."] };
 // hdiya mn kol blad
 export const CGIFTS = [["🪭", "Mrawa7a mn Chine, hdiya mn 3endi l 3endek"], ["🪔", "Ri7at l3oud mn Triq l7arir, b7al ri7tek"], ["🍬", "L7alwa turkiya mn Istanbul, walakin nti a7la"], ["🍨", "Gelato mn Talyan… nakloh bjoj inchallah"]];
+// lahda dyal tla9i: tswira li katban f sma, w vocal sghir "kanbghik" (khawi = bla vocal)
+export let SKY_PHOTO = "img/us.svg";
+export let HUG_VOICE = "";
+// nhar 20/12 (kol 3am): jomla khassa f lbdya. {n} = ch7al men 3am
+export let TODAY20 = "Lyoum 20/12… kmelna {n} ans a hyati 💍 Eid l7ob dyalna!";
+// tsawer zayda f album: [["a01", "klam t7t tswira"], …] (img/a01.jpg)
+export const ALBUM_MORE = [];
 // tswira dyal tawqi3 (img/signature.png) — khawi = "Amine" b lkhat
 export let SIGN_IMG = "";
 
@@ -122,5 +129,9 @@ try {
     if (c.eggs) { if (str(c.eggs.moon)) EGGS.moon = c.eggs.moon.trim(); if (str(c.eggs.car) && c.eggs.car.trim()) EGGS.car = [EGGS.car[0], ...paras(c.eggs.car)]; }
     if (Array.isArray(c.cgifts)) c.cgifts.forEach((x, i) => { if (Array.isArray(x) && CGIFTS[i]) CGIFTS[i] = [String(x[0]), String(x[1])]; });
     if (str(c.signature)) SIGN_IMG = c.signature.trim();
+    if (str(c.skyPhoto) && c.skyPhoto.trim()) SKY_PHOTO = c.skyPhoto.trim();
+    if (str(c.hugVoice)) HUG_VOICE = c.hugVoice.trim();
+    if (str(c.today20) && c.today20.trim()) TODAY20 = c.today20.trim();
+    if (Array.isArray(c.albumMore)) ALBUM_MORE.splice(0, ALBUM_MORE.length, ...c.albumMore.filter((x) => Array.isArray(x) && x[0]).map((x) => [String(x[0]).replace(/\.jpe?g$/i, "").trim(), String(x[1] || "")]));
   }
 } catch (e) { /* bla content.json: klam l3adi */ }

@@ -1,8 +1,8 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG } from "./data.js?v=46";
-import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=46";
-import { initWorld, update, resize, ready, W } from "./world.js?v=46";
-import { startParty } from "./party.js?v=46";
-import { audio } from "./audio.js?v=46";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=47";
+import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=47";
+import { initWorld, update, resize, ready, W } from "./world.js?v=47";
+import { startParty } from "./party.js?v=47";
+import { audio } from "./audio.js?v=47";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -84,12 +84,13 @@ function lock() {
 
 function intro() {
   show("intro");
-  let i = 0; const el = $("intro-line"); el.textContent = INTRO[0];
+  const now = new Date(), L = now.getMonth() === 11 && now.getDate() === 20 && now.getFullYear() > 2024 ? [TODAY20.replace("{n}", now.getFullYear() - 2024), ...INTRO] : INTRO;
+  let i = 0; const el = $("intro-line"); el.textContent = L[0];
   $("s-intro").onclick = () => {
     if (el.classList.contains("out")) return;
     buzz(8); audio.start();
-    if (++i >= INTRO.length) { $("s-intro").onclick = null; return garage(); }
-    el.classList.add("out"); setTimeout(() => { el.textContent = INTRO[i]; el.classList.remove("out"); }, 420);
+    if (++i >= L.length) { $("s-intro").onclick = null; return garage(); }
+    el.classList.add("out"); setTimeout(() => { el.textContent = L[i]; el.classList.remove("out"); }, 420);
   };
 }
 
@@ -354,7 +355,7 @@ const radio = (() => {
     start() { started = true; ui(); },
     cue(k) { started = true; held = false; adele = 0; load(k ?? i); },
     ensure() { started = true; held = false; if (!playing()) { if (cur === "yt" && !ytOn && !ytBusy) load(i, false); else play(); } },
-    letter() { started = true; held = false; adele = 2; load(3, false); }, // bra lkher: kolchi kayw9ef w katkhdem Lovesong dyal Adele, mertin
+    letter() { started = true; held = false; if (i === 3 && playing()) { adele = Math.max(adele, 1); return; } adele = 2; load(3, false); }, // bra lkher: kolchi kayw9ef w katkhdem Lovesong dyal Adele, mertin
     hold() { held = true; stopAll(); ui(); },
     // tapi 3la tswira sghira: kanbdaw l'oghniya mn hna (bla ma ytapi 3la chi lien dyal YouTube)
     tap() { started = true; held = false; if (playing()) return; if (cur === "yt" && yt && ytReady) { want = true; if (!ytBusy) load(i, false); else yt.playVideo(); clearTimeout(tapT); tapT = setTimeout(() => { if (!ytOn) { $("screen").classList.add("thru"); $("tap-music").textContent = "tapi mra okhra ♪"; $("tap-music").hidden = false; } }, 1600); } else play(); },
@@ -433,8 +434,14 @@ function party() {
   show("party"); setRadio(false); audio.engineOff(); audio.region(3); radio.ensure(); store.region = 0; save();
   $("pt-hint").textContent = PARTY.hint; $("pt-title").textContent = PARTY.title; $("pt-sub").textContent = PARTY.sub;
   if (pty) pty.stop();
-  pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), lines: { him: PARTY.meetHim, her: PARTY.meetHer }, onEnd: () => $("pt-go").click() });
+  pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), lines: { him: PARTY.meetHim, her: PARTY.meetHer }, skyPhoto: SKY_PHOTO, onHug: hugMusic, onEnd: () => $("pt-go").click() });
   $("pt-go").onclick = () => { mapScr(); setTimeout(() => { pty && pty.stop(); pty = null; }, 700); };
+}
+
+// f t3ni9a: vocal sghir (ila kayn) w men b3d Lovesong dyal Adele
+function hugMusic() {
+  if (HUG_VOICE) { radio.hold(); const a = new Audio(HUG_VOICE); a.playsInline = true; a.onended = a.onerror = () => radio.cue(3); a.play().catch(() => radio.cue(3)); }
+  else radio.cue(3);
 }
 
 /* ---------- lkhrita d triq + l2r9am ---------- */
@@ -599,7 +606,7 @@ function again() { W.clear(); W.setRegion(0, true); W.withBow = true; W.buildCar
 // album: ktab, katgelbi fih page b page
 function album() {
   const book = $("book"); book.innerHTML = ""; show("album");
-  const list = [...REGIONS.flatMap((r) => r.photos), ...STOPS.filter((s) => s.img).map((s) => [s.img, s.t])];
+  const list = [...REGIONS.flatMap((r) => r.photos), ...STOPS.filter((s) => s.img).map((s) => [s.img, s.t]), ...ALBUM_MORE];
   const pages = [`<div class="pg cover"><svg class="cv-bow"><use href="#bow"/></svg><p class="script">Album dyalna</p><b>2 ans</b><small>20.12.2024 → 20.12.2026</small></div>`,
     ...list.map(([id], n) => `<div class="pg photo-pg"><figure><div class="stuck" style="background-image:url(img/${id}.jpg)"><i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i></div></figure><p class="pg-cap"></p><span class="pg-n">${n + 1}</span></div>`),
     `<div class="pg end"><p class="script">W ba9i lktab twil…</p><p>Bjoj, inchallah ❤️</p></div>`];

@@ -69,6 +69,15 @@ export const SVG = {
     
     <path class="kh" d="M106 44 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4Z" fill="#ff4f73"/>
   </g></svg>`,
+  // tomobila dyali (men janb), katwsel men limen
+  car: () => `<svg class="ch car" viewBox="0 0 190 78" aria-hidden="true">
+    <path d="M12 52 Q10 38 30 34 L58 30 Q74 12 104 11 Q132 11 150 28 L170 32 Q184 36 182 52 Q182 58 176 58 L18 58 Q12 58 12 52Z" fill="#c8102e"/>
+    <path d="M70 30 Q82 17 104 16 Q126 16 140 30Z" fill="#3a2a44"/><path d="M104 16 L104 30" stroke="#c8102e" stroke-width="3"/>
+    <path d="M16 44 L44 42" stroke="#fff3c4" stroke-width="4" stroke-linecap="round"/><ellipse class="hl" cx="12" cy="44" rx="16" ry="6" fill="#fff3c4" opacity=".35"/>
+    <rect x="172" y="40" width="9" height="5" rx="2" fill="#ff7a7a"/><path d="M30 40 Q100 36 168 40" stroke="#ff5a6e" stroke-width="1.5" fill="none" opacity=".7"/>
+    <g class="wh" style="transform-origin:46px 58px"><circle cx="46" cy="58" r="13" fill="#221a1f"/><circle cx="46" cy="58" r="6" fill="#cfc6cc"/><path d="M46 52 V64 M40 58 H52" stroke="#8a8088" stroke-width="2"/></g>
+    <g class="wh" style="transform-origin:146px 58px"><circle cx="146" cy="58" r="13" fill="#221a1f"/><circle cx="146" cy="58" r="6" fill="#cfc6cc"/><path d="M146 52 V64 M140 58 H152" stroke="#8a8088" stroke-width="2"/></g>
+  </svg>`,
   // mn lor: katmchiw bjoj, yeddna f yedd, w lwarda f yeddha
   back: () => `<svg class="ch" viewBox="0 0 210 222" aria-hidden="true"><g class="bb">
     <g transform="translate(10 12)">${herBody({ back: true, armR: false, roseL: true })}</g>
