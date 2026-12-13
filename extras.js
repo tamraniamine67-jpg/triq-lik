@@ -1,5 +1,5 @@
 // Zyadat: lkhrita d triq + l2r9am, bra katkteb b7al machina, bonat, bra 2027, sowt w selfie.
-import { NOTIFY } from "./data.js?v=45";
+import { NOTIFY } from "./data.js?v=46";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

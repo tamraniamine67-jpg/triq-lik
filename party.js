@@ -3,9 +3,9 @@
 const MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
 const PAL = [["#ff4d6a", "#ffd0d8"], ["#ffcf7a", "#fff3cf"], ["#ff8fb8", "#ffe3ee"], ["#6ab8ff", "#e2f1ff"], ["#f0dcc3", "#ffffff"]];
 const N = 24;
-import { SVG } from "./couple.js?v=45";
+import { SVG } from "./couple.js?v=46";
 
-export function startParty({ canvas, month, count, hint, after, audio, buzz, bottom = 0, onEnd }) {
+export function startParty({ canvas, month, count, hint, after, audio, buzz, bottom = 0, onEnd, lines = {} }) {
   const c = canvas.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight - bottom;
   canvas.style.height = h + "px"; canvas.width = w * dpr; canvas.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const rockets = [], sparks = [], text = [], conf = [];
@@ -47,42 +47,66 @@ export function startParty({ canvas, month, count, hint, after, audio, buzz, bot
     for (let i = pts.length - 1; i > 0; i--) { const k = Math.random() * (i + 1) | 0; [pts[i], pts[k]] = [pts[k], pts[i]]; }
     pts.slice(0, 1000).forEach(([x, y]) => { const a = Math.random() * 6.28; text.push({ sx: meet, sy: G - S * 1.2, tx: x, ty: y, d: Math.random() * .7, a, c: ["#fff0c8", "#ffd27a", "#ff9db8", "#ffffff"][Math.random() * 4 | 0], ph: Math.random() * 6 }); });
     for (let i = 0; i < 70; i++) conf.push({ x: Math.random() * w, y: -Math.random() * h, vy: 30 + Math.random() * 50, a: Math.random() * 6, s: 5 + Math.random() * 6, c: ["#ff4d6a", "#ffcf7a", "#ff8fb8", "#f0dcc3", "#6ab8ff"][i % 5] });
-    month.classList.remove("in"); count.textContent = ""; setTimeout(() => { if (!stopped) after.hidden = false; }, 2600);
+    month.classList.remove("in"); count.textContent = "";
   }
   const heart = (x, y, s) => { c.beginPath(); c.moveTo(x, y + s * .9); c.bezierCurveTo(x - s * 1.5, y - s * .1, x - s * .8, y - s, x, y - s * .25); c.bezierCurveTo(x + s * .8, y - s, x + s * 1.5, y - s * .1, x, y + s * .9); c.fill(); };
 
   // ----- ana w nti (personnages anime, f DOM fo9 sma) -----
   const box = document.createElement("div"); box.className = "couple"; canvas.after(box);
-  const u = S / 210, mk = (html) => { const d = document.createElement("div"); d.className = "cp"; d.innerHTML = html; box.appendChild(d); return d; };
-  const E = { her: mk(SVG.her()), him: mk(SVG.him()), hug: mk(SVG.hug()), back: mk(SVG.back()) };
-  const DIM = { her: [120, 210], him: [120, 222], hug: [210, 222], back: [210, 222] };
+  const vig = document.createElement("div"); vig.className = "pt-vig"; box.after(vig);
+  const u = S / 210, mk = (html, k = "cp") => { const d = document.createElement("div"); d.className = k; d.innerHTML = html; box.appendChild(d); return d; };
+  const E = { her: mk(SVG.her()), him: mk(SVG.him()), hug: mk(SVG.hug()), kiss: mk(SVG.kiss()), back: mk(SVG.back()) };
+  const DIM = { her: [120, 210], him: [120, 222], hug: [210, 232], kiss: [210, 232], back: [210, 222] };
+  const B = { him: mk("", "bub him"), her: mk("", "bub her") }; B.him.textContent = lines.him || "Wsselt a hyati ♥"; B.her.textContent = lines.her || "Wsselti?! 🥹";
   const place = (k, cx, gy, sc = 1) => { const [wu, hu] = DIM[k], el = E[k]; el.style.width = wu * u + "px"; el.style.height = hu * u + "px"; el.style.left = cx - wu * u / 2 + "px"; el.style.top = gy - hu * u + "px"; el.style.transform = `scale(${sc})`; };
   const vis = (k, on) => E[k].classList.toggle("on", on);
   const cls = (k, c, on) => E[k].firstElementChild.classList.toggle(c, on);
-  her.x = her.tx = meet - 38 * u; him.tx = him.x;
-  let heartT = 0;
-  const floatHeart = (x, y) => { const sp = document.createElement("i"); sp.className = "hh"; sp.textContent = "♥"; sp.style.left = x + (Math.random() - .5) * 60 * u + "px"; sp.style.top = y + "px"; sp.style.fontSize = 10 + Math.random() * 16 * u * 2 + "px"; box.appendChild(sp); setTimeout(() => sp.remove(), 2600); };
+  const bub = (k, on, x, dy = 0) => { B[k].classList.toggle("on", on); if (on) { B[k].style.left = x + "px"; B[k].style.top = G - (236 + dy) * u + "px"; } };
+  box.style.transformOrigin = `${meet}px ${G}px`;
+  const herHome = meet - 38 * u; her.x = her.tx = herHome; him.tx = him.x;
+  let heartT = 0, zoomed = false, ring = 0;
+  const floatHeart = (x, y) => { const sp = document.createElement("i"); sp.className = "hh"; sp.textContent = "♥"; sp.style.left = x + (Math.random() - .5) * 80 * u + "px"; sp.style.top = y + "px"; sp.style.fontSize = 10 + Math.random() * 16 * u * 2 + "px"; box.appendChild(sp); setTimeout(() => sp.remove(), 2600); };
+  const shadow = (x, wd, a = .32) => { c.globalAlpha = a; c.fillStyle = "#1a0410"; c.beginPath(); c.ellipse(x, G + 2, wd, wd * .16, 0, 0, 7); c.fill(); c.globalAlpha = 1; };
   function people(dt, t) {
-    const away = done && doneT > 10 ? Math.min(1, (doneT - 10) / 9) : 0;
-    if (away > 0 && !after.classList.contains("go")) after.classList.add("go");
-    const target = meet + 40 * u, k0 = him.x;
+    const away = done && doneT > 10 ? Math.min(1, (doneT - 10) / 7.5) : 0;
+    const target = meet + 40 * u;
     if (n > 0) him.tx = w * .9 + (target - w * .9) * n / N;
     const d = him.tx - him.x; him.moving = Math.abs(d) > 1;
-    if (him.moving) him.x += Math.sign(d) * Math.min(Math.abs(d), S * .9 * dt);
-    if (n === N && metT < 0 && Math.abs(him.x - target) < 2) { metT = 0; audio.ring(); buzz([30, 40, 90]); setTimeout(finale, 1600); }
+    const run = n === N && him.moving;
+    if (him.moving) him.x += Math.sign(d) * Math.min(Math.abs(d), S * (run ? 1.7 : .9) * dt);
+    // hiya tatji khatwat 3endo mli ykoun 9rib
+    her.tx = run || metT >= 0 ? herHome + 10 * u : herHome; const hd = her.tx - her.x; her.moving = Math.abs(hd) > .5; if (her.moving) her.x += Math.sign(hd) * Math.min(Math.abs(hd), S * .5 * dt);
+    if (n === N && metT < 0 && Math.abs(him.x - target) < 2) { metT = 0; audio.ring(); buzz([30, 40, 90]); setTimeout(finale, 3200); }
     if (metT >= 0) metT += dt;
-    if (away >= 1 && onEnd && !p_end) { p_end = true; setTimeout(() => !stopped && onEnd(), 2500); }
-    const give = metT >= 0 && metT < 1.1, hug = metT >= 1.1 && !away;
-    vis("her", !hug && !away); vis("him", !hug && !away); vis("hug", hug); vis("back", away > 0);
-    if (!hug && !away) {
+    if (away >= 1 && !p_end) { p_end = true; after.classList.remove("go"); after.hidden = false; if (onEnd) setTimeout(() => !stopped && onEnd(), 16000); }
+    const give = metT >= 0 && metT < 1.9, gave = metT >= 1.1, hug = metT >= 1.9 && metT < 6 && !away, kiss = metT >= 6 && !away, close = hug || kiss;
+    vis("her", !close && !away); vis("him", !close && !away); vis("hug", hug); vis("kiss", kiss); vis("back", away > 0);
+    // zoom 3la lahda
+    const z = close; if (z !== zoomed) { zoomed = z; box.classList.toggle("zoom", z); vig.classList.toggle("on", z); }
+    if (!close && !away) {
       place("her", her.x, G); place("him", him.x, G);
-      cls("him", "walking", him.moving); cls("her", "idle", true); cls("him", "idle", !him.moving);
-      cls("her", "happy", metT >= 0 || n >= N - 2); cls("him", "happy", metT >= 0); cls("him", "give", give);
-      E.her.style.opacity = 1;
+      shadow(her.x, 30 * u); shadow(him.x, 32 * u);
+      cls("him", "walking", him.moving); cls("him", "run", run); cls("her", "walking", her.moving); cls("her", "idle", !her.moving); cls("him", "idle", !him.moving);
+      cls("her", "wave", n >= N - 5 && metT < 0 && !her.moving); cls("her", "hop", run);
+      cls("her", "happy", metT >= 0 || n >= N - 2); cls("him", "happy", metT >= 0); cls("him", "give", give && !gave); cls("him", "norose", gave); cls("her", "hasrose", gave); cls("her", "take", metT >= .7 && metT < 1.5);
     }
-    if (hug) { place("hug", meet, G); heartT += dt; if (heartT > .28) { heartT = 0; floatHeart(meet, G - 230 * u); } }
+    bub("him", metT >= .15 && metT < 1.7, him.x + 18 * u, 8); bub("her", metT >= 1.5 && metT < 3.6, close ? meet - 40 * u : her.x - 14 * u, close ? 6 : 0);
+    if (close) {
+      const zc = 1.32; shadow(meet, 62 * u * zc, .38);
+      place(hug ? "hug" : "kiss", meet, G); heartT += dt; if (heartT > (kiss ? .45 : .26)) { heartT = 0; floatHeart(meet, G - 250 * u); }
+    }
+    // dow w 9leb kbir dyal nojoum dayr bihom
+    ring += ((close ? 1 : 0) - ring) * Math.min(1, dt * (close ? 1.2 : 2.5));
+    if (ring > .01) {
+      const cx = meet, cy = G - 128 * u * 1.32, R = S * 1.2;
+      c.globalCompositeOperation = "lighter";
+      const gl = c.createRadialGradient(cx, cy, 0, cx, cy, R); gl.addColorStop(0, `rgba(255,170,190,${.38 * ring})`); gl.addColorStop(.5, `rgba(255,120,150,${.14 * ring})`); gl.addColorStop(1, "rgba(255,120,150,0)"); c.fillStyle = gl; c.fillRect(cx - R, cy - R, R * 2, R * 2);
+      const M = 64, sc = S * .056 * (1 + Math.sin(t / 380) * .03);
+      for (let i = 0; i < M; i++) { const a = i / M * 6.283 + t / 2400, x = cx + 16 * Math.sin(a) ** 3 * sc, y = cy - 18 * u - (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * sc; const tw = .5 + .5 * Math.sin(t / 160 + i * 1.7); c.globalAlpha = ring * (.35 + .65 * tw); c.fillStyle = i % 3 ? "#ffd6e0" : "#ffe9b0"; c.beginPath(); c.arc(x, y, 1.4 + tw * 1.6, 0, 7); c.fill(); c.globalAlpha *= .2; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill(); }
+      c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+    }
     if (away > 0) { const sc = 1 - away * .6, gy = G - away * h * .1; place("back", meet, gy, sc); cls("back", "walking", away < 1); E.back.style.opacity = away > .85 ? (1 - away) / .15 : 1; }
-    if (metT >= 0 && metT < 1.1) { const kk = Math.min(1, metT / .5); c.globalAlpha = kk; c.fillStyle = "#ff4f73"; heart(meet, G - 240 * u, 16 * u * kk * (1 + Math.sin(t / 220) * .08)); c.globalAlpha = 1; }
+    if (metT >= 0 && metT < 1.9) { const kk = Math.min(1, metT / .5) * Math.min(1, (1.9 - metT) / .4); c.globalAlpha = kk; c.fillStyle = "#ff4f73"; heart((her.x + him.x) / 2, G - 250 * u, 14 * u * (1 + Math.sin(t / 200) * .1)); c.globalAlpha = 1; }
   }
 
   function frame(t) {
@@ -111,5 +135,5 @@ export function startParty({ canvas, month, count, hint, after, audio, buzz, bot
   const up = () => clearInterval(hold); addEventListener("pointerup", up); addEventListener("pointercancel", up);
   count.textContent = `0 / ${N}`; month.textContent = ""; after.hidden = true; after.classList.remove("go"); hint.classList.remove("off");
   lastT = performance.now(); raf = requestAnimationFrame(frame);
-  return { launch, stop() { stopped = true; box.remove(); cancelAnimationFrame(raf); clearInterval(hold); canvas.onpointerdown = null; removeEventListener("pointerup", up); removeEventListener("pointercancel", up); } };
+  return { launch, stop() { stopped = true; box.remove(); vig.remove(); cancelAnimationFrame(raf); clearInterval(hold); canvas.onpointerdown = null; removeEventListener("pointerup", up); removeEventListener("pointercancel", up); } };
 }

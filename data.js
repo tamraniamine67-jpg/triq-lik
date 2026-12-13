@@ -78,7 +78,7 @@ export const NOTIFY = "https://ntfy.sh/triq-lik-d3ae8d307753c57c";
 export const PERMIS = { title: "Permis dyal 9elbi", rows: [["Smiya w knya", "Samia Jarmouni"], ["L9ab dyalha f 9elbi", "Hyati w Molat 9lbi"], ["Mn nhar", "20.12.2024"], ["Sala7iya", "Mada l7ayat, dnya w akhira"], ["Tomobila", "BMW {car} {color}"], ["Dhab", "{gold} ♥"]], foot: "Sal7a l 9lbi bo7do", corner: "2 ans · 20.12.2026" };
 export const UI = {};
 export let SIGNOFF = "Kanbghik bzaf";
-export const PARTY = { hint: "Kol tapi = ch-har dyalna.\nTapi 3la sma 24 mra", title: "Kmelna 2 ans a hyati", sub: "730 nhar m3a ba3dyatna, w ba9i l3omr kaml inchallah ❤️" };
+export const PARTY = { meetHim: "Wsselt a hyati ♥", meetHer: "Wsselti?! 🥹", hint: "Kol tapi = ch-har dyalna.\nTapi 3la sma 24 mra", title: "Kmelna 2 ans a hyati", sub: "730 nhar m3a ba3dyatna, w ba9i l3omr kaml inchallah ❤️" };
 
 // bonat dyalha: kol wa7ed tkhllso mra wa7da (katwsel l Amine)
 export const COUPONS = [
@@ -110,7 +110,7 @@ try {
     if (Array.isArray(c.stops)) STOPS.forEach((S, i) => { const n = c.stops[i]; if (!n) return; if (str(n.t)) S.t = n.t.trim(); if (str(n.date)) S.date = n.date.trim(); if (str(n.msg)) S.msg = n.msg.trim(); if (str(n.txt)) S.txt = paras(n.txt); });
     if (str(c.letter)) LETTER.splice(0, LETTER.length, ...paras(c.letter));
     if (Array.isArray(c.intro)) { const l = c.intro.map((s) => String(s).trim()).filter(Boolean); if (l.length) INTRO.splice(0, INTRO.length, ...l); }
-    if (c.party) for (const k of ["hint", "title", "sub"]) if (str(c.party[k])) PARTY[k] = c.party[k].trim();
+    if (c.party) for (const k of ["hint", "title", "sub", "meetHim", "meetHer"]) if (str(c.party[k])) PARTY[k] = c.party[k].trim();
     if (c.permis) { if (str(c.permis.title)) PERMIS.title = c.permis.title; if (str(c.permis.foot)) PERMIS.foot = c.permis.foot; if (str(c.permis.corner)) PERMIS.corner = c.permis.corner; if (Array.isArray(c.permis.rows)) PERMIS.rows = c.permis.rows.filter((r) => Array.isArray(r) && r.length === 2).map((r) => r.map(String)); }
     if (Array.isArray(c.gifts)) c.gifts.forEach((x, i) => { if (Array.isArray(x) && GIFTS[i]) GIFTS[i] = [String(x[0]), String(x[1])]; });
     if (Array.isArray(c.bumps) && c.bumps.length) BUMPS.splice(0, BUMPS.length, ...c.bumps.map(String));

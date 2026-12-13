@@ -1,8 +1,8 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG } from "./data.js?v=45";
-import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=45";
-import { initWorld, update, resize, ready, W } from "./world.js?v=45";
-import { startParty } from "./party.js?v=45";
-import { audio } from "./audio.js?v=45";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG } from "./data.js?v=46";
+import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=46";
+import { initWorld, update, resize, ready, W } from "./world.js?v=46";
+import { startParty } from "./party.js?v=46";
+import { audio } from "./audio.js?v=46";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -433,7 +433,7 @@ function party() {
   show("party"); setRadio(false); audio.engineOff(); audio.region(3); radio.ensure(); store.region = 0; save();
   $("pt-hint").textContent = PARTY.hint; $("pt-title").textContent = PARTY.title; $("pt-sub").textContent = PARTY.sub;
   if (pty) pty.stop();
-  pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), onEnd: () => $("pt-go").click() });
+  pty = startParty({ canvas: $("pt-cv"), month: $("pt-month"), count: $("pt-count"), hint: $("pt-hint"), after: $("pt-after"), audio, buzz, bottom: dashH(), lines: { him: PARTY.meetHim, her: PARTY.meetHer }, onEnd: () => $("pt-go").click() });
   $("pt-go").onclick = () => { mapScr(); setTimeout(() => { pty && pty.stop(); pty = null; }, 700); };
 }
 

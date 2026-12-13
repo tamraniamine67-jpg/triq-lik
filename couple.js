@@ -5,10 +5,10 @@ const legs = (y, h, a = "#55709a", b = "#4b6590", shoe = "#3a2a2a") => `
   <g class="lg l"><rect x="46" y="${y}" width="12.5" height="${h}" rx="6.2" fill="${a}"/><ellipse cx="51" cy="${y + h + 2}" rx="10.5" ry="5.2" fill="${shoe}"/></g>
   <g class="lg r"><rect x="61.5" y="${y}" width="12.5" height="${h}" rx="6.2" fill="${b}"/><ellipse cx="69" cy="${y + h + 2}" rx="10.5" ry="5.2" fill="${shoe}"/></g>`;
 
-const herBody = ({ back = false, armL = true, armR = true } = {}) => `
+const herBody = ({ back = false, armL = true, armR = true, roseL = false } = {}) => `
   ${legs(140, 56)}
-  ${armL ? `<g class="ar l"><rect x="22.5" y="96" width="13" height="46" rx="6.5" fill="#efe6da"/><circle cx="29" cy="144" r="6.5" fill="#f8d6c2"/></g>` : ""}
-  ${armR ? `<g class="ar r"><rect x="84.5" y="96" width="13" height="46" rx="6.5" fill="#efe6da"/><circle cx="91" cy="144" r="6.5" fill="#f8d6c2"/></g>` : ""}
+  ${armL ? `<g class="ar l"><rect x="22.5" y="96" width="13" height="46" rx="6.5" fill="#efe6da"/><circle cx="29" cy="144" r="6.5" fill="#f8d6c2"/>${roseL ? `<g class="rose-b"><path d="M29 144 L24 112" stroke="#4f7a46" stroke-width="2.4" stroke-linecap="round"/><path d="M26 128 q-9 -4 -10 3 q8 2 10 -3Z" fill="#6a9a5c"/><circle cx="23.5" cy="107" r="7.5" fill="#c8102e"/><path d="M18.5 105 q5 -6 10 0 q-5 5 -10 0Z" fill="#8f0f27"/></g>` : ""}</g>` : ""}
+  ${armR ? `<g class="ar r"><rect x="84.5" y="96" width="13" height="46" rx="6.5" fill="#efe6da"/><circle cx="91" cy="144" r="6.5" fill="#f8d6c2"/>${back ? "" : `<g class="her-rose"><path d="M91 144 L96 112" stroke="#4f7a46" stroke-width="2.4" stroke-linecap="round"/><path d="M94 128 q9 -4 10 3 q-8 2 -10 -3Z" fill="#6a9a5c"/><circle cx="96.5" cy="107" r="7.5" fill="#c8102e"/><path d="M91.5 105 q5 -6 10 0 q-5 5 -10 0Z" fill="#8f0f27"/></g>`}</g>` : ""}
   <path d="M33 96 Q60 86 87 96 L91 150 Q60 156 29 150Z" fill="#f8f3ec"/>
   <path d="M38 124 Q60 128 82 124" stroke="#e8dfd2" stroke-width="2" fill="none"/>
   ${back ? `
@@ -28,9 +28,8 @@ const herBody = ({ back = false, armL = true, armR = true } = {}) => `
 
 const himBody = ({ back = false, armL = true, armR = true, rose = true } = {}) => `
   ${legs(148, 58, "#55709a", "#4b6590", "#2e2222")}
-  ${armL ? `<g class="ar l"><rect x="20" y="100" width="14" height="48" rx="7" fill="#efe9df"/><circle cx="27" cy="150" r="7" fill="#efc29e"/></g>` : ""}
-  ${armR ? `<g class="ar r"><rect x="86" y="100" width="14" height="48" rx="7" fill="#efe9df"/><circle cx="93" cy="150" r="7" fill="#efc29e"/>
-    ${rose ? `<g class="rose"><path d="M93 150 L97 116" stroke="#4f7a46" stroke-width="2.4" stroke-linecap="round"/><path d="M95 133 q9 -4 10 3 q-8 2 -10 -3Z" fill="#6a9a5c"/><circle cx="97" cy="111" r="7.5" fill="#c8102e"/><path d="M92 109 q5 -6 10 0 q-5 5 -10 0Z" fill="#8f0f27"/></g>` : ""}</g>` : ""}
+  ${armL ? `<g class="ar l"><rect x="20" y="100" width="14" height="48" rx="7" fill="#efe9df"/><circle cx="27" cy="150" r="7" fill="#efc29e"/>${rose ? `<g class="rose"><path d="M27 150 L23 116" stroke="#4f7a46" stroke-width="2.4" stroke-linecap="round"/><path d="M25 133 q-9 -4 -10 3 q8 2 10 -3Z" fill="#6a9a5c"/><circle cx="23" cy="111" r="7.5" fill="#c8102e"/><path d="M18 109 q5 -6 10 0 q-5 5 -10 0Z" fill="#8f0f27"/></g>` : ""}</g>` : ""}
+  ${armR ? `<g class="ar r"><rect x="86" y="100" width="14" height="48" rx="7" fill="#efe9df"/><circle cx="93" cy="150" r="7" fill="#efc29e"/></g>` : ""}
   <path d="M31 100 Q60 90 89 100 L92 156 Q60 162 28 156Z" fill="#f8f4ee"/>
   ${back ? `
   <rect x="45" y="84" width="30" height="18" rx="8" fill="#fffdf8" stroke="#e2d8cb" stroke-width="2"/>
@@ -53,16 +52,26 @@ const himBody = ({ back = false, armL = true, armR = true, rose = true } = {}) =
 export const SVG = {
   her: () => `<svg class="ch" viewBox="0 0 120 210" aria-hidden="true"><g class="bb">${herBody()}</g></svg>`,
   him: () => `<svg class="ch" viewBox="0 0 120 222" aria-hidden="true"><g class="bb">${himBody()}</g></svg>`,
-  // t3ni9a: rasna mmayl l ba3d, yeddi 3la ktafha, w yeddha 3la sadri
-  hug: () => `<svg class="ch happy" viewBox="0 0 210 222" aria-hidden="true"><g class="bb">
-    <g transform="translate(14 16) rotate(4 60 205)">${herBody({ armR: false })}</g>
-    <g transform="translate(86 0) rotate(-5 60 215)">${himBody({ armL: false, rose: false })}</g>
-    <path d="M116 106 Q84 88 50 114" stroke="#efe9df" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="48" cy="116" r="7" fill="#efc29e"/>
-    <path d="M100 118 Q112 126 124 132" stroke="#efe6da" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="126" cy="133" r="6.5" fill="#f8d6c2"/>
+  // t3ni9a: rasna mmayl l ba3d, yeddi 3la ktafha, w yeddha 3la sadri (w katrfe3 rjelha b far7a)
+  hug: () => `<svg class="ch happy hug-pose" viewBox="0 0 210 232" aria-hidden="true"><g class="bb">
+    <g class="hg-her"><g transform="translate(14 26) rotate(4 60 205)">${herBody({ armR: false })}</g></g>
+    <g transform="translate(86 10) rotate(-5 60 215)">${himBody({ armL: false, rose: false })}</g>
+    <path d="M116 116 Q84 98 50 124" stroke="#efe9df" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="48" cy="126" r="7" fill="#efc29e"/>
+    <path d="M100 128 Q112 136 124 142" stroke="#efe6da" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="126" cy="143" r="6.5" fill="#f8d6c2"/>
   </g></svg>`,
-  // mn lor: katmchiw bjoj, yeddna f yedd
+  // bousa 3la jbha: rasi mmayl 3liha, 9leb sghir kaytl3
+  kiss: () => `<svg class="ch happy kiss-pose" viewBox="0 0 210 232" aria-hidden="true"><g class="bb">
+    <g transform="translate(16 26) rotate(8 60 205)">${herBody({ armR: false, armL: false })}</g>
+    <g transform="translate(88 8) rotate(-8 60 215)">${himBody({ armL: false, rose: false })}</g>
+    <path d="M114 116 Q82 96 50 124" stroke="#efe9df" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="48" cy="126" r="7" fill="#efc29e"/>
+    <g class="her-rose-k"><path d="M58 152 L63 118" stroke="#4f7a46" stroke-width="2.4" stroke-linecap="round"/><circle cx="63.5" cy="113" r="7.5" fill="#c8102e"/><path d="M58.5 111 q5 -6 10 0 q-5 5 -10 0Z" fill="#8f0f27"/></g>
+    <path d="M96 132 Q84 146 62 152" stroke="#efe6da" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="60" cy="152" r="6.5" fill="#f8d6c2"/>
+    
+    <path class="kh" d="M106 44 c-4 -6 -12 -2 -8 4 l8 7 l8 -7 c4 -6 -4 -10 -8 -4Z" fill="#ff4f73"/>
+  </g></svg>`,
+  // mn lor: katmchiw bjoj, yeddna f yedd, w lwarda f yeddha
   back: () => `<svg class="ch" viewBox="0 0 210 222" aria-hidden="true"><g class="bb">
-    <g transform="translate(10 12)">${herBody({ back: true, armR: false })}</g>
+    <g transform="translate(10 12)">${herBody({ back: true, armR: false, roseL: true })}</g>
     <g transform="translate(84 0)">${himBody({ back: true, armL: false, rose: false })}</g>
     <path d="M97 110 L106 146" stroke="#efe6da" stroke-width="12.5" stroke-linecap="round"/>
     <path d="M115 102 L108 146" stroke="#efe9df" stroke-width="13.5" stroke-linecap="round"/>

@@ -547,3 +547,33 @@ body[data-screen=drive] .horn{display:flex}
 .l27-txt p{color:var(--cream);text-align:left}
 .rp-add .pill{white-space:nowrap;font-size:.92rem;padding-left:10px;padding-right:10px}
 .bons .kick,.hunt .kick,.l27 .kick{font-size:2.3rem!important;line-height:1.15}
+
+/* ---- lahda dyal tla9i v2 ---- */
+.couple{transition:transform 2.4s cubic-bezier(.3,.8,.25,1)}
+.couple.zoom{transform:scale(1.32)}
+.pt-vig{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s;background:radial-gradient(70% 50% at 50% 72%,transparent 45%,#14030b88 100%)}
+.pt-vig.on{opacity:1}
+.party>.pt-vig{position:absolute!important}
+.run .lg.l{animation:lgr .3s ease-in-out infinite alternate!important}.run .lg.r{animation:lgr .3s ease-in-out infinite alternate-reverse!important}
+.run .ar.l{animation:arw .3s ease-in-out infinite alternate-reverse!important}.run .bb{animation:bob .15s ease-in-out infinite alternate!important}
+@keyframes lgr{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+.give .ar.l{transform:rotate(58deg);transition:transform .45s}
+.give.run .ar.l,.give.walking .ar.l{animation:none!important}
+.give .ar.r{transform:none}
+.norose .rose{display:none}
+.cp .her-rose{display:none}.cp .hasrose .her-rose{display:inline}
+.take .ar.r{transform:rotate(-50deg);transition:transform .4s}
+.wave .ar.r{animation:wav .45s ease-in-out infinite alternate!important}
+@keyframes wav{from{transform:rotate(-150deg)}to{transform:rotate(-115deg)}}
+.hop .bb{animation:hop .32s ease-in-out infinite alternate!important}
+@keyframes hop{to{transform:translateY(-7px)}}
+.hug-pose .hg-her{animation:lift 3.6s ease-in-out .2s both}
+@keyframes lift{0%{transform:none}25%,70%{transform:translateY(-12px) rotate(-2deg)}100%{transform:none}}
+.hug-pose .hg-her .lg.l{transform:rotate(24deg);transition:transform .5s .5s}
+.hug-pose .bb,.kiss-pose .bb{animation:hsway 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes hsway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.kiss-pose .kh{transform-box:fill-box;transform-origin:50% 100%;animation:khp 1.8s ease-out infinite}
+@keyframes khp{0%{transform:scale(0) translateY(0);opacity:0}25%{transform:scale(1.15);opacity:1}100%{transform:scale(.9) translateY(-26px);opacity:0}}
+.bub{position:absolute;transform:translate(-50%,-100%) scale(.6);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.2,1.5,.4,1);padding:7px 13px;border-radius:16px;background:#fffaf3;color:var(--red);font:600 .95rem/1.25 var(--ui);white-space:nowrap;box-shadow:0 6px 18px #0006;pointer-events:none}
+.bub::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fffaf3}
+.bub.on{opacity:1;transform:translate(-50%,-100%) scale(1)}
