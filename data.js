@@ -31,7 +31,7 @@ export const REGIONS = [
     signs: ["Hbubti", "Sbab far7ti", "Molat dahkti"] },
 ];
 
-export const PLATES = ["HYATI", "KBIDA", "AMORTI", "RO7Y", "KTKOTI", "LGHZALA", "MLIKA", "HBUBTI"];
+export const PLATES = ["HYATI", "KBIDA", "AMIRTI", "RO7Y", "KTKOTI", "LGHZALA", "LMALIKA", "HBIBTI"];
 
 const MSG1 = "Hmdd tanaaa rabii la9anii bikkk o 3awednii bik 7intach bsahh nta wa7ed linsane 3amernii cheftt bhallo nta wa7ed l2ibsaann li 3rafttt bsahhh katbghini n9darr ntsenaa mn kolxii imchi o ykhalini ilaaa nta hhh wellah b7alaaa rabi seftk lia kif chi malakk o la9akk biaa fi nfs lwa9tt bax i3awedna 2 machi a ana yarpiii isayb liaa o ysayeb likkk inshaaalah o yjme43 binatna chi nharr o ykhalik lia";
 const MSG2 = "Hahahahahahah 3rafti a7san hajaaaa trat fi had denyaaa wellah ta hia rabi la9ani bik kan7ess bih b7alaa rabi 3awedni 3la che7al mn haja kant khassani 🥺😢❤️ wellah kantmenaaa matrach chi haja li at3akes kolxi o yarpiii tyesser fi kolzi";
@@ -129,6 +129,7 @@ try {
     if (c.eggs) { if (str(c.eggs.moon)) EGGS.moon = c.eggs.moon.trim(); if (str(c.eggs.car) && c.eggs.car.trim()) EGGS.car = [EGGS.car[0], ...paras(c.eggs.car)]; }
     if (Array.isArray(c.cgifts)) c.cgifts.forEach((x, i) => { if (Array.isArray(x) && CGIFTS[i]) CGIFTS[i] = [String(x[0]), String(x[1])]; });
     if (str(c.signature)) SIGN_IMG = c.signature.trim();
+    if (Array.isArray(c.plates)) { const l = c.plates.map((x) => String(x).trim().toUpperCase()).filter(Boolean); if (l.length) PLATES.splice(0, PLATES.length, ...l); }
     if (str(c.skyPhoto) && c.skyPhoto.trim()) SKY_PHOTO = c.skyPhoto.trim();
     if (str(c.hugVoice)) HUG_VOICE = c.hugVoice.trim();
     if (str(c.today20) && c.today20.trim()) TODAY20 = c.today20.trim();

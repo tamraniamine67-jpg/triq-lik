@@ -1,8 +1,8 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=47";
-import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=47";
-import { initWorld, update, resize, ready, W } from "./world.js?v=47";
-import { startParty } from "./party.js?v=47";
-import { audio } from "./audio.js?v=47";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=48";
+import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=48";
+import { initWorld, update, resize, ready, W } from "./world.js?v=48";
+import { startParty } from "./party.js?v=48";
+import { audio } from "./audio.js?v=48";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -164,7 +164,7 @@ function loop(t) {
   step(Math.min(.05, Math.max(0, raw)), raw);
 }
 function step(dt, raw = dt) {
-  if (g.paused) dt = 0;
+  if (g.paused) { audio.engineOff(); return; }
   if (document.hidden && !TEST) return;
   const S = g.screen;
   if (["lock", "letter", "permis", "party", "map", "final", "load", "album"].includes(S)) return;
@@ -239,6 +239,13 @@ addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") keys.l = true; i
 addEventListener("keyup", (e) => { if (e.key === "ArrowLeft") keys.l = false; if (e.key === "ArrowRight") keys.r = false; });
 function turbo() { if (g.charge < 1 || g.turboT > 0 || g.screen !== "drive") return; g.charge = 0; g.turboT = 3.4; setCharge(); audio.rev(); buzz([20, 20, 60]); }
 $("turbo").onclick = turbo;
+// pause: katw9ef lo3ba (l'oghniya katb9a khddama)
+function pause(on) {
+  if (on && (g.screen !== "drive" || g.paused)) return;
+  g.paused = on; $("pause-ov").hidden = !on; if (on) { audio.engineOff(); px = null; } else last = performance.now();
+}
+$("pause-btn").onclick = () => pause(true); $("pause-go").onclick = () => pause(false);
+addEventListener("keydown", (e) => { if (e.key === "p" || e.key === "Escape") pause(!g.paused && $("egg").hidden); });
 // klaxon: bip bip w 9loub
 $("horn").onclick = () => { audio.horn(); buzz([30, 60, 30]); const c = W.carScreen ? W.carScreen() : null, x = c ? c.x : innerWidth / 2, y = c ? c.y - 30 : innerHeight * .6; for (let k = 0; k < 9; k++) { const h = document.createElement("i"); h.className = "fly-h"; h.textContent = "♥"; h.style.left = x + "px"; h.style.top = y + "px"; h.style.setProperty("--dx", (Math.random() - .5) * 220 + "px"); h.style.setProperty("--dy", -(90 + Math.random() * 160) + "px"); h.style.animationDelay = k * 40 + "ms"; h.style.fontSize = 16 + Math.random() * 18 + "px"; document.body.appendChild(h); setTimeout(() => h.remove(), 1800); } };
 // tsawer mkhbbyin: l9mar w 5 tapat 3la tomobila
