@@ -49,7 +49,8 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
     bar(100);
   } catch (e) {
     console.error(e);
-    $("load-t").textContent = "Tomobila ma bghatch tkhdem. Chouf l'internet, w 3awed 7ell l page.";
+    let gl = false; try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (x) {}
+    $("load-t").textContent = gl ? "Tomobila ma bghatch tkhdem. Chouf l'internet, w 3awed 7ell l page." : "Tilifoun dyalek ma-kaykhddemch l 3D (WebGL). Sedd Lockdown Mode l had l-site f Safari, w 3awed 7ell l page.";
     return;
   }
   requestAnimationFrame(loop); setTimeout(() => radio.boot(), 300);
