@@ -35,6 +35,7 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
 
 (async function boot() {
   const bar = (p) => ($("load-fill").style.width = p + "%");
+  if (!hasGL()) return noGL();
   try {
     bar(15);
     let three;
@@ -49,8 +50,9 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
     bar(100);
   } catch (e) {
     console.error(e);
-    let gl = false; try { const c = document.createElement("canvas"); gl = !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (x) {}
-    $("load-t").textContent = gl ? "Tomobila ma bghatch tkhdem. Chouf l'internet, w 3awed 7ell l page." : "Tilifoun dyalek ma-kaykhddemch l 3D (WebGL). Sedd Lockdown Mode l had l-site f Safari, w 3awed 7ell l page.";
+    if (!hasGL()) return noGL();
+    $("load-t").textContent = "Tomobila ma bghatch tkhdem. Chouf l'internet, w 3awed 7ell l page.";
+    retryBtn();
     return;
   }
   requestAnimationFrame(loop); setTimeout(() => radio.boot(), 300);
@@ -58,6 +60,20 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
   const jump = TEST && location.hash.split(":")[1]; if (jump) return peek(jump);
   intro();
 })();
+
+// l 3D (WebGL) msdoud, ghaliban b Lockdown Mode dyal iPhone ("Isolamento" / "Mode Isolement")
+function hasGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (x) { return false; } }
+function retryBtn() { const b = document.createElement("button"); b.className = "load-retry"; b.textContent = "3awed"; b.onclick = () => location.reload(); $("s-load").appendChild(b); }
+function noGL() {
+  const s = $("s-load"); s.querySelector(".load-bar").remove();
+  $("load-t").textContent = "Tilifoun dyalek fih Lockdown Mode, w howa li kaysedd l 3D dyal had l-site. Sedd-o ghir l had l-site (ma-kaytbddel walou f lakhrin):";
+  const ol = document.createElement("ol"); ol.className = "load-steps";
+  ["Fe Safari, wrek 3la l-icon li 3la lissr dyal l-adresse (fin kayban \u201c" + location.hostname + "\u201d).",
+   "Khtar \u201cImpostazioni sito web\u201d (Website Settings / R\u00e9glages du site web).",
+   "Tfi \u201cModalit\u00e0 di isolamento\u201d (Lockdown Mode) w wrek \u201cDisattiva\u201d.",
+   "L-page ghadi t3awed tt7ell bou7dha. Ila ma-t7llatch, wrek 3la \u201c3awed\u201d lta7t."].forEach((t) => { const li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+  s.appendChild(ol); retryBtn();
+}
 
 // page d ktaba: nban ghir had l blassa
 function peek(v) {
