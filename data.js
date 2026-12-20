@@ -73,7 +73,8 @@ export const GIFTS = [
 ];
 export const BUMPS = ["Hhhh b chwiya 3la tomobila!", "Hadak ma chafekch, nti li zerbana 😂", "Assurance 3la 7sabi, kemmli", "Chkoun 3tak l permis? 😂"];
 
-// Rissala mn Samia: katwsel l tilifoun dyal Amine (app ntfy, abonné l had topic)
+// Rissala mn Samia: katwsel l Discord dyal Amine (server "Triq lik", #général). Ila DISCORD khawi, katmchi l ntfy.
+export const DISCORD = "https://discord.com/api/webhooks/1584260584587792604/SaXjnVSOFzX-8D_pNpwKf0wHqu6RudKcP0Dd3Zs_twLIAmr-ms-J2s_JynmjyFPfzm5L";
 export const NOTIFY = "https://ntfy.sh/triq-lik-d3ae8d307753c57c";
 export const PERMIS = { title: "Permis dyal 9elbi", rows: [["Smiya w knya", "Samia Jarmouni"], ["L9ab dyalha f 9elbi", "Hyati w Molat 9lbi"], ["Mn nhar", "20.12.2024"], ["Sala7iya", "Mada l7ayat, dnya w akhira"], ["Tomobila", "BMW {car} {color}"], ["Dhab", "{gold} ♥"]], foot: "Sal7a l 9lbi bo7do", corner: "2 ans · 20.12.2026" };
 export const UI = {};

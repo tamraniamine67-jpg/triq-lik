@@ -1,6 +1,6 @@
 // Triq bla WebGL: nefs l-3alam dyal world.js, mrsoum b canvas 2D (l tilifounat li fihom Lockdown Mode)
-import { REGIONS } from "./data.js?v=48";
-import { W } from "./world.js?v=48";
+import { REGIONS } from "./data.js?v=52";
+import { W } from "./world.js?v=52";
 
 const D = 250;
 const rnd = (a, b) => a + Math.random() * (b - a);

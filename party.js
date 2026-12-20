@@ -3,7 +3,7 @@
 const MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
 const PAL = [["#ff4d6a", "#ffd0d8"], ["#ffcf7a", "#fff3cf"], ["#ff8fb8", "#ffe3ee"], ["#6ab8ff", "#e2f1ff"], ["#f0dcc3", "#ffffff"]];
 const N = 24;
-import { SVG } from "./couple.js?v=48";
+import { SVG } from "./couple.js?v=52";
 
 export function startParty({ canvas, month, count, hint, after, audio, buzz, bottom = 0, onEnd, lines = {}, skyPhoto = "img/us.svg", onHug }) {
   const c = canvas.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight - bottom;

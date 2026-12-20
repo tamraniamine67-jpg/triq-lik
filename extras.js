@@ -1,16 +1,28 @@
 // Zyadat: lkhrita d triq + l2r9am, bra katkteb b7al machina, bonat, bra 2027, sowt w selfie.
-import { NOTIFY } from "./data.js?v=48";
+import { NOTIFY, DISCORD } from "./data.js?v=52";
 
 const $ = (id) => document.getElementById(id);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/* ---------- ntfy ---------- */
+/* ---------- irsal: Discord (wla ntfy ila ma kaynch webhook) ---------- */
+async function dc(content, file) {
+  const parts = []; for (let i = 0; i < content.length || (!i && !parts.length); i += 1900) parts.push(content.slice(i, i + 1900));
+  for (let n = 0; n < parts.length; n++) {
+    const f = new FormData(); f.append("payload_json", JSON.stringify({ content: parts[n], username: "Samia 💌" }));
+    if (file && n === 0) f.append("files[0]", file[0], file[1]);
+    const r = await fetch(DISCORD + "?wait=true", { method: "POST", body: f });
+    if (!r.ok) throw new Error("discord " + r.status);
+  }
+}
+const cap = (title, message) => (message ? `**${title}**\n${message}` : `**${title}**`);
 export async function notify(title, message, tags = ["love_letter"]) {
+  if (DISCORD) return dc(cap(title, message));
   const u = new URL(NOTIFY), topic = u.pathname.slice(1);
   const r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic, title, message, tags, priority: 4 }) });
   if (!r.ok) throw new Error("ntfy " + r.status);
 }
 export async function notifyFile(blob, filename, title, message = "", tags = "camera_flash") {
+  if (DISCORD) return dc(cap(title, message), [blob, filename]);
   const u = new URL(NOTIFY), topic = u.pathname.slice(1), q = new URLSearchParams({ filename, title, tags, priority: "4" });
   if (message) q.set("message", message);
   const r = await fetch(`${u.origin}/${topic}?${q}`, { method: "PUT", body: blob });

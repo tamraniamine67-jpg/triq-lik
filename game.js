@@ -1,10 +1,10 @@
-import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=48";
-import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=48";
-import * as W3 from "./world.js?v=48";
+import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=52";
+import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notify, notifyFile } from "./extras.js?v=52";
+import * as W3 from "./world.js?v=52";
 const W = W3.W; let E = W3; // E = l-moteur: 3D (WebGL) wla 2D (canvas) ila tilifoun ma-fihch WebGL
 const update = (...a) => E.update(...a), resize = (...a) => E.resize(...a);
-import { startParty } from "./party.js?v=48";
-import { audio } from "./audio.js?v=48";
+import { startParty } from "./party.js?v=52";
+import { audio } from "./audio.js?v=52";
 
 const $ = (id) => document.getElementById(id);
 const TEST = location.hash.includes("amine");      // #amine = njerrbo 9bel 20/12
@@ -41,7 +41,7 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
   try {
     bar(15);
     let three = null;
-    if (!gl) E = await import("./world2d.js?v=51");
+    if (!gl) E = await import("./world2d.js?v=52");
     else for (const u of ["./lib/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"]) { try { three = await import(u); break; } catch (e) {} }
     if (gl && !three) throw new Error("three");
     bar(55);
@@ -568,9 +568,9 @@ function letter() {
   $("rp-send").onclick = async () => {
     const t = box.value.trim(); if (!t && !pics.length && !voice) { $("rp-st").textContent = "Kteb chi haja, wla zidi tswira wla sowt 9bel ✍️"; box.focus(); return; }
     $("rp-send").disabled = true; $("rp-st").textContent = pics.length || voice ? "Kantsifet…" : "Kantsifetha…";
-    const u = new URL(NOTIFY), topic = u.pathname.slice(1); let ok = true, msgUsed = false;
+    let ok = true, msgUsed = false;
     try {
-      if (!pics.length && !voice) { const r = await fetch(u.origin + "/", { method: "POST", body: JSON.stringify({ topic, title: "Rissala mn Samia 💌", message: t, tags: ["love_letter"], priority: 4 }) }); ok = r.ok; }
+      if (!pics.length && !voice) await notify("Rissala mn Samia 💌", t);
       for (let n = 0; n < pics.length; n++) {
         try { await notifyFile(pics[n], `samia-${Date.now()}-${n + 1}.jpg`, pics.length > 1 ? `Tswira mn Samia 💌 (${n + 1}/${pics.length})` : "Tswira mn Samia 💌", !msgUsed && t ? t : ""); msgUsed = true; } catch (e) { ok = false; }
       }
