@@ -30,7 +30,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .load-t{font-size:1.1rem;color:var(--blush);max-width:30ch;margin-top:18px}
 .load-bar{width:min(220px,60vw);height:4px;border-radius:4px;background:#ffffff1f;margin-top:16px;overflow:hidden}
 .load-bar i{display:block;height:100%;width:5%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .3s}
-.load-steps{max-width:34ch;margin:16px 0 0;padding-left:1.3em;text-align:left;color:var(--blush);font-size:.98rem;line-height:1.45}.load-steps li{margin:.45em 0}
 .load-retry{margin-top:20px;padding:11px 30px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold));color:#fff;font:600 1rem Jost,sans-serif}
 
 /* gift box */

@@ -1,6 +1,8 @@
 import { LOCKED, OPEN_DATE, TOTAL_KM, INTRO, COLORS, REGIONS, PLATES, STOPS, LETTER, PARTY, SIGNOFF, NOTIFY, PERMIS, UI, RADIO, GIFTS, BUMPS, COUPONS, LETTER27, HUNT, EGGS, CGIFTS, SIGN_IMG, SKY_PHOTO, HUG_VOICE, TODAY20, ALBUM_MORE } from "./data.js?v=48";
 import { routeMap, typeLetter, frameSelfie, recorder, coupons, lockedLetter, saveBlob, notifyFile } from "./extras.js?v=48";
-import { initWorld, update, resize, ready, W } from "./world.js?v=48";
+import * as W3 from "./world.js?v=48";
+const W = W3.W; let E = W3; // E = l-moteur: 3D (WebGL) wla 2D (canvas) ila tilifoun ma-fihch WebGL
+const update = (...a) => E.update(...a), resize = (...a) => E.resize(...a);
 import { startParty } from "./party.js?v=48";
 import { audio } from "./audio.js?v=48";
 
@@ -35,22 +37,22 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
 
 (async function boot() {
   const bar = (p) => ($("load-fill").style.width = p + "%");
-  if (!hasGL()) return noGL();
+  const gl = hasGL();
   try {
     bar(15);
-    let three;
-    for (const u of ["./lib/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"]) { try { three = await import(u); break; } catch (e) {} }
-    if (!three) throw new Error("three");
+    let three = null;
+    if (!gl) E = await import("./world2d.js?v=51");
+    else for (const u of ["./lib/three.module.min.js", "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js", "https://unpkg.com/three@0.160.0/build/three.module.min.js"]) { try { three = await import(u); break; } catch (e) {} }
+    if (gl && !three) throw new Error("three");
     bar(55);
     await Promise.race([document.fonts ? Promise.all(["600 40px Jost", "500 40px Jost", "600 40px 'Cormorant Garamond'", "40px Parisienne"].map((f) => document.fonts.load(f))).catch(() => {}) : 0, new Promise((r) => setTimeout(r, 3500))]);
-    await initWorld(three, $("gl")); ready();
+    await E.initWorld(three, $("gl")); E.ready();
     bar(80);
     W.setRegion(0, true); W.buildCar(model, color);
     REGIONS[0].photos.forEach(([id]) => W.preload(id));
     bar(100);
   } catch (e) {
     console.error(e);
-    if (!hasGL()) return noGL();
     $("load-t").textContent = "Tomobila ma bghatch tkhdem. Chouf l'internet, w 3awed 7ell l page.";
     retryBtn();
     return;
@@ -64,16 +66,6 @@ for (const [id, t] of Object.entries(UI)) { const e = document.getElementById(id
 // l 3D (WebGL) msdoud, ghaliban b Lockdown Mode dyal iPhone ("Isolamento" / "Mode Isolement")
 function hasGL() { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (x) { return false; } }
 function retryBtn() { const b = document.createElement("button"); b.className = "load-retry"; b.textContent = "3awed"; b.onclick = () => location.reload(); $("s-load").appendChild(b); }
-function noGL() {
-  const s = $("s-load"); s.querySelector(".load-bar").remove();
-  $("load-t").textContent = "Tilifoun dyalek fih Lockdown Mode, w howa li kaysedd l 3D dyal had l-site. Sedd-o ghir l had l-site (ma-kaytbddel walou f lakhrin):";
-  const ol = document.createElement("ol"); ol.className = "load-steps";
-  ["Fe Safari, wrek 3la l-icon li 3la lissr dyal l-adresse (fin kayban \u201c" + location.hostname + "\u201d).",
-   "Khtar \u201cImpostazioni sito web\u201d (Website Settings / R\u00e9glages du site web).",
-   "Tfi \u201cModalit\u00e0 di isolamento\u201d (Lockdown Mode) w wrek \u201cDisattiva\u201d.",
-   "L-page ghadi t3awed tt7ell bou7dha. Ila ma-t7llatch, wrek 3la \u201c3awed\u201d lta7t."].forEach((t) => { const li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
-  s.appendChild(ol); retryBtn();
-}
 
 // page d ktaba: nban ghir had l blassa
 function peek(v) {
